@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI CRM Automation & Behavioral Enrichment | Bylda</title>
-  <meta name="description" content="Roadmap: Bylda writing the CRM from what happened on the call. Not in the first release. Today Bylda reads your calls and CRM activity without changing your records.">
+  <title>Automatic CRM Updates from Every Sales Call | Bylda</title>
+  <meta name="description" content="Stop updating CRM after every call. Bylda writes 14 fields automatically — stage, close date, contacts, next steps. All writes traced. Early access open.">
   <link rel="canonical" href="https://usebylda.com/crm-automation">
   <link rel="alternate" hreflang="en" href="https://usebylda.com/crm-automation">
   <link rel="alternate" hreflang="x-default" href="https://usebylda.com/crm-automation">
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bylda">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="AI CRM Automation & Behavioral Enrichment | Bylda">
-  <meta property="og:description" content="Roadmap: Bylda writing the CRM from what happened on the call. Not in the first release. Today Bylda reads your calls and CRM activity without changing your records.">
+  <meta property="og:title" content="Automatic CRM Updates from Every Sales Call | Bylda">
+  <meta property="og:description" content="Sales reps spend hours typing what they already said out loud. Bylda writes 14 CRM fields automatically from every call — stage, close date, contacts, next steps. Early access open.">
   <meta property="og:url" content="https://usebylda.com/crm-automation">
   <meta property="og:image" content="https://usebylda.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
   <meta property="og:image:alt" content="Bylda — behavioral sales intelligence">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@byldaai">
-  <meta name="twitter:title" content="AI CRM Automation & Behavioral Enrichment | Bylda">
-  <meta name="twitter:description" content="Roadmap: Bylda writing the CRM from what happened on the call. Not in the first release. Today Bylda reads your calls and CRM activity without changing your records.">
+  <meta name="twitter:title" content="Automatic CRM Updates from Every Sales Call | Bylda">
+  <meta name="twitter:description" content="Sales reps spend hours typing what they already said out loud. Bylda writes 14 CRM fields automatically from every call — stage, close date, contacts, next steps. Early access open.">
   <meta name="twitter:image" content="https://usebylda.com/og-image.png">
   <meta name="twitter:image:alt" content="Bylda — behavioral sales intelligence">
   <meta name="theme-color" content="#f8f7f5">
@@ -96,6 +96,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "What is automatic CRM data entry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Automatic CRM data entry means the CRM writes itself from what happened on the call. Instead of a rep typing notes from memory, an AI reads the conversation and fills the required fields — stage, close date, stakeholders, next steps, risks — using what was actually said. Every write is traced to the timestamp that justified it, so it can be reviewed or reversed."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "What is CRM automation?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -107,7 +115,7 @@
             "name": "Can AI update Salesforce automatically?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not yet. Today Bylda reads your Salesforce activity alongside your calls and does not change your records. Writing behavioral context back into Salesforce, with a field mapping you review and approve before the first write, is on the roadmap."
+              "text": "Bylda is building a Salesforce integration that writes 14+ fields automatically after every call — stage, close date, contact roles, next steps — all traced to the timestamp in the call that justified each write. The write layer is on the roadmap; today Bylda reads Salesforce activity alongside calls without changing records."
             }
           },
           {
@@ -138,7 +146,7 @@
       },
       {
         "@type": "WebPage",
-        "dateModified": "2026-10-07",
+        "dateModified": "2026-11-30",
         "@id": "https://usebylda.com/crm-automation#page",
         "about": {
           "@id": "https://usebylda.com/#app"
@@ -237,8 +245,8 @@
         <span aria-current="page">CRM Automation</span>
       </nav>
       <p class="kicker" data-reveal>CRM Automation</p>
-      <h1 class="display" data-reveal>The CRM should be <em>a byproduct.</em></h1>
-      <p class="lede" data-reveal>Not rules that move deals between stages. The planned design: Bylda reads what actually happened in the conversation, writes the record from it, and adds the behavioral context no CRM field was designed to hold — in <a href="/integrations/salesforce">Salesforce</a> or <a href="/integrations/hubspot">HubSpot</a>.</p>
+      <h1 class="display" data-reveal>Automatic CRM updates — <em>from what was actually said.</em></h1>
+      <p class="lede" data-reveal>Not rules that move deals between stages. The design: Bylda reads what actually happened in the conversation, writes the record from it, and adds the behavioral context no CRM field was designed to hold — in <a href="/integrations/salesforce">Salesforce</a> or <a href="/integrations/hubspot">HubSpot</a>.</p>
       <div class="cta-row" data-reveal>
         <a class="btn btn--solid" href="/waitlist">Request access <span class="arr">→</span></a>
       </div>
@@ -257,8 +265,8 @@
         <p>The category has meant the same thing for fifteen years: rules. If the stage changes, create a task. If a field is empty, send a reminder. Useful plumbing, but it never touched the actual problem, because the record still has to be authored by a person who was on the call.</p>
         <p>That authoring step is where the hours go, and it is where the data quality is lost. A rep with thirty open opportunities is being asked to recall and structure roughly fifteen conversations a week. Done properly that is six hours. Done at 5pm on a Friday it is forty minutes and a lot of guessing.</p>
         <blockquote>Rules automate the plumbing around the record. They do not write the record.</blockquote>
-        <h2>What changes when AI writes it instead</h2>
-        <p>Bylda listens to the conversation, understands it, and writes the outcome into your CRM within seconds of the call ending. Not a transcript pasted into a notes field — structured values in the fields your pipeline actually runs on.</p>
+        <h2>How does AI update CRM fields automatically?</h2>
+        <p>Bylda listens to the conversation, understands it, and writes the outcome into your CRM within seconds of the call ending. Not a transcript pasted into a notes field — structured values in the fields your pipeline actually runs on. Unlike <a href="/conversation-intelligence">conversation intelligence</a> tools that only report what happened, Bylda writes the result.</p>
         <h2>The record is the byproduct. The behavior is the point.</h2>
         <p>Removing six hours of data entry a week is the reason teams buy this. It isn't the reason we built it.</p>
         <p>To write a record accurately, a system has to understand what happened: which concern was raised, whether the answer resolved it, who joined the conversation and who stopped replying. Once a system understands that, keeping the CRM current is trivial — and the understanding itself turns out to be worth far more than the fields.</p>
@@ -271,7 +279,8 @@
     <div class="wrap-wide">
       <div class="grid-2">
         <div class="split-copy">
-          <h2 class="h2" data-reveal>Fourteen fields, <em>zero keystrokes.</em></h2>
+          <h2 class="h2" data-reveal>Which CRM fields update automatically?</h2>
+          <p class="kicker" style="margin-top:.2rem;margin-bottom:.8rem">Fourteen fields, zero keystrokes.</p>
           <p class="lede" data-reveal>Stage transitions with a written justification. Close dates moved because someone said a date out loud. Contact roles set the moment a name is mentioned. Next steps that match what was agreed.</p>
           <ul class="feat-list" data-reveal>
             <li>Standard and custom fields, mapped to your schema</li>
@@ -324,8 +333,9 @@
     <div class="wrap" style="max-width:800px">
       <div class="section-head" data-reveal><p class="kicker">FAQ</p><h2 class="h2">CRM automation, answered.</h2></div>
       <div class="acc" data-reveal>
+        <div class="acc-item"><button class="acc-q" aria-expanded="false">What is automatic CRM data entry?<span class="ind">+</span></button><div class="acc-a"><p>Automatic CRM data entry means the CRM writes itself from what happened on the call. Instead of a rep typing notes from memory, an AI reads the conversation and fills the required fields — stage, close date, stakeholders, next steps, risks — using what was actually said. Every write is traced to the timestamp that justified it, so it can be reviewed or reversed. The alternative is a rep recalling fifteen conversations at 5pm on a Friday.</p></div></div>
         <div class="acc-item"><button class="acc-q" aria-expanded="false">What is CRM automation?<span class="ind">+</span></button><div class="acc-a"><p>CRM automation is software that keeps your CRM accurate without a human typing into it. Traditional automation moves records between stages using rules you configure. AI-based CRM automation, like Bylda, reads the actual customer conversation and writes the resulting fields, stages, notes, and next steps directly.</p></div></div>
-        <div class="acc-item"><button class="acc-q" aria-expanded="false">Can AI update Salesforce automatically?<span class="ind">+</span></button><div class="acc-a"><p>Not yet. Today Bylda reads your Salesforce activity alongside your calls and does not change your records. Writing behavioral context back into Salesforce, with a field mapping you review and approve before the first write, is on the roadmap.</p></div></div>
+        <div class="acc-item"><button class="acc-q" aria-expanded="false">Can AI update Salesforce automatically?<span class="ind">+</span></button><div class="acc-a"><p>Bylda is building a Salesforce integration that writes 14+ fields automatically after every call — stage, close date, contact roles, next steps — all traced to the timestamp in the call that justified each write. The write layer is on the roadmap; today Bylda reads Salesforce activity alongside calls without changing records. Request early access to be first in line when it ships.</p></div></div>
         <div class="acc-item"><button class="acc-q" aria-expanded="false">How much time does CRM automation save a sales rep?<span class="ind">+</span></button><div class="acc-a"><p>Industry surveys consistently put rep time on CRM admin and post-call work in the range of several hours a week, though the figure varies widely by team and deal complexity. How much of that a tool returns depends on how much of your record-keeping is manual today. Bylda does not publish a savings figure it has not measured in your organization — measure your own baseline first, then measure it again after a month.</p></div></div>
         <div class="acc-item"><button class="acc-q" aria-expanded="false">Does CRM automation improve data quality?<span class="ind">+</span></button><div class="acc-a"><p>It removes the failure point, which is the part that matters: required fields produce filled fields, not accurate ones. When a record is written from what was actually said rather than recalled on a Friday, completeness and accuracy stop depending on anyone's discipline. We will show you the change against your own baseline rather than quote a number from someone else's deployment.</p></div></div>
         <div class="acc-item"><button class="acc-q" aria-expanded="false">What is the difference between workflow automation and AI CRM automation?<span class="ind">+</span></button><div class="acc-a"><p>Workflow automation executes rules you write in advance: if stage equals X, create task Y. It cannot infer anything. AI CRM automation interprets unstructured conversation and decides what the record should say, including stakeholders and risks nobody configured a rule for.</p></div></div>
