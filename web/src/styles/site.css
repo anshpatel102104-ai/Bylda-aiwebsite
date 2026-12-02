@@ -17,9 +17,9 @@ main > section { scroll-margin-top: 72px; }
 }
 .btn:active { transform: scale(.98); }
 .btn-ink { background: var(--ink); color: var(--pearl-0); }
-.btn-ink:hover { opacity: .88; }
+.btn-ink:hover { opacity: .88; transform: translate3d(0, -1px, 0); }
 .btn-pearl { background: var(--pearl-0); color: var(--ink); }
-.btn-pearl:hover { opacity: .9; }
+.btn-pearl:hover { opacity: .9; transform: translate3d(0, -1px, 0); }
 .btn-line { background: transparent; color: var(--text); border-color: var(--hairline-strong); }
 .btn-block { width: 100%; }
 .btn-sm { height: 34px; padding: 0 14px; font-size: 13.5px; }
@@ -35,13 +35,14 @@ main > section { scroll-margin-top: 72px; }
 .status-tag[data-status='concept'] { color: var(--signal-info-ink); background: var(--signal-info-bg); border-color: transparent; }
 .hc-diamond { display: inline-block; width: 7px; height: 7px; background: var(--signal-attention); rotate: 45deg; margin-right: 8px; flex: none; }
 
-/* Scroll reveal: once, fade plus 24px rise, 60ms stagger. Only once JS runs. */
-html.js .rv { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity var(--t-scroll) var(--ease), transform var(--t-scroll) var(--ease); transition-delay: calc(var(--i, 0) * 60ms); }
+/* Scroll reveal: once, fade plus 36px rise, 80ms stagger. Only once JS runs. */
+html.js .rv { opacity: 0; transform: translate3d(0, 36px, 0); transition: opacity var(--t-scroll) var(--ease), transform var(--t-scroll) var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
 html.js .rv.in { opacity: 1; transform: none; }
 
 /* ---------- Nav ---------- */
+@keyframes nav-in { from { opacity: 0; transform: translate3d(0, -10px, 0); } }
 .nav-sentinel { position: absolute; top: 0; height: 8px; width: 1px; }
-.nav { position: sticky; top: 0; z-index: 40; background: rgba(248, 247, 245, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.nav { position: sticky; top: 0; z-index: 40; background: rgba(248, 247, 245, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: nav-in 500ms var(--ease) both; }
 .nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--hairline); opacity: 0; transition: opacity var(--t-base) var(--ease); }
 .nav[data-scrolled]::after { opacity: 1; }
 .nav-bar { display: flex; align-items: center; gap: 24px; height: 64px; }
@@ -202,6 +203,15 @@ html[data-drawer] { overflow: hidden; }
 .hero-steps-text b { color: var(--text); font-weight: 600; margin-right: 2px; }
 @keyframes steps-in { from { opacity: 0; transform: translate3d(0, 4px, 0); } }
 
+/* Hero entrance: staggered rise for copy, right-slide for stage. */
+@keyframes hero-rise { from { opacity: 0; transform: translate3d(0, 36px, 0); } }
+@keyframes hero-stage-in { from { opacity: 0; transform: translate3d(28px, 0, 0); } }
+.hero-copy .display-hero { animation: hero-rise 900ms var(--ease) 60ms both; }
+.hero-copy .hero-lede    { animation: hero-rise 900ms var(--ease) 160ms both; }
+.hero-copy .hero-form    { animation: hero-rise 900ms var(--ease) 260ms both; }
+.hero-copy .reel-link    { animation: hero-rise 800ms var(--ease) 360ms both; }
+.hero-stage              { animation: hero-stage-in 1100ms var(--ease) 180ms both; }
+
 /* Before hydration the cards wait for the story, unless the script never arrives. */
 html.seq .hero-stage:not([data-live]) :is(.hc, .hl, .hero-steps) { opacity: 0; animation: hero-fallback 400ms 2.5s forwards; }
 @keyframes hero-fallback { to { opacity: 1; } }
@@ -237,14 +247,14 @@ html.seq .hero-stage:not([data-live]) :is(.hc, .hl, .hero-steps) { opacity: 0; a
 
 /* ---------- Proof ---------- */
 .proof { padding: clamp(40px, 5vw, 64px) 0; border-top: 1px solid var(--hairline); }
-.proof-title { font: 500 15px var(--font-product); color: var(--text-2); text-align: center; margin: 0 0 20px; letter-spacing: 0; }
+.proof-title { font: 500 15px var(--font-product); color: var(--text); text-align: center; margin: 0 0 20px; letter-spacing: 0; }
 .sources { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .marquee-item {
   display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: var(--r-pill);
   border: 1px solid var(--hairline-strong); background: rgba(255, 255, 255, .55); color: var(--text-2); font: 500 14px var(--font-product); white-space: nowrap;
 }
 .proof-points { list-style: none; margin: 40px 0 0; padding: 32px 0 0; border-top: 1px solid var(--hairline); display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; align-items: start; }
-.proof-points li { display: grid; gap: 12px; align-content: start; font-size: 15px; line-height: 1.45; color: var(--text); }
+.proof-points li { display: grid; gap: 12px; align-content: start; font-size: 15px; line-height: 1.45; color: var(--text); padding: 20px; border-radius: var(--r-lg); background: rgba(255, 255, 255, .52); border: 1px solid rgba(255, 255, 255, .78); }
 .proof-points svg { color: var(--chrome-500); }
 
 /* ---------- Loop cards ---------- */
@@ -256,7 +266,7 @@ html.seq .hero-stage:not([data-live]) :is(.hc, .hl, .hero-steps) { opacity: 0; a
   position: relative; display: flex; flex-direction: column; gap: 18px;
   min-height: 360px; padding: 20px; border-radius: var(--r-xl); text-decoration: none; color: var(--text);
   background: var(--pearl-50); border: 1px solid var(--hairline); overflow: hidden;
-  transition: transform var(--t-card) var(--ease), opacity var(--t-scroll) var(--ease);
+  transition: transform var(--t-card) var(--ease), box-shadow var(--t-card) var(--ease), opacity var(--t-scroll) var(--ease);
 }
 .lc-stage {
   position: relative; flex: none; height: 230px; overflow: hidden; margin: -20px -20px 0; padding: 20px 20px 0;
@@ -278,6 +288,7 @@ html.seq .hero-stage:not([data-live]) :is(.hc, .hl, .hero-steps) { opacity: 0; a
 .lc-more { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
 .lc-more svg { transition: transform var(--t-hover) var(--ease); }
 .lc:hover .lc-more svg { transform: translate3d(3px, 0, 0); }
+.lc:hover { transform: translate3d(0, -5px, 0); box-shadow: var(--shadow-float), 0 0 0 1px rgba(255, 255, 255, .6) inset; }
 .loop-close { margin: 28px 0 0; font: 500 19px var(--font-brand); letter-spacing: -0.015em; max-width: 34em; }
 
 /* ---------- Screen stage (product pages) ---------- */
@@ -480,6 +491,8 @@ html[data-paused] *, html[data-paused] *::before, html[data-paused] *::after { a
   .mf-strip { animation: none !important; transform: scaleX(1) !important; }
   html.js .rv { opacity: 1; transform: none; transition: none; }
   .hc { translate: none !important; }
+  .hero-copy .display-hero, .hero-copy .hero-lede, .hero-copy .hero-form,
+  .hero-copy .reel-link, .hero-stage, .nav { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
 /* ---------- Responsive ---------- */
