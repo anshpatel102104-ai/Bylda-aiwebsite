@@ -33,10 +33,10 @@ export const SOURCES = ['Your CRM', 'Your dialer', 'Your call recorder', 'Manual
 
 /** Proof points: the app's own architecture decisions, not marketing claims. */
 export const PROOF = [
-  { icon: 'gauge', text: 'Every insight shows its sample size and confidence.' },
-  { icon: 'scales', text: 'It says “associated with” unless the data supports cause.' },
-  { icon: 'target', text: 'Coaching is one focus at a time. No courses, no quizzes.' },
-  { icon: 'shield', text: 'Reps never see peer leaderboards.' },
+  { icon: 'gauge', text: 'Every insight shows its sample size and confidence. No black-box scores.' },
+  { icon: 'scales', text: 'It names what the data supports — and says so when the sample is too small to judge.' },
+  { icon: 'target', text: 'One focus per rep. Coaching tied to a real call moment, not a course library.' },
+  { icon: 'shield', text: 'Reps see their own calls, brief, and progress. Never a peer leaderboard.' },
 ] as const
 
 export const LOOP = [
