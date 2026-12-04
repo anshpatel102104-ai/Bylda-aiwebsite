@@ -123,8 +123,11 @@ export const FAQ: ReadonlyArray<{ q: string; a: string }> = [
   { q: 'How is this different from conversation intelligence?', a: 'Conversation intelligence tells you what was said. Bylda names the behavior behind it, connects it to outcomes across calls, gives the rep one change and measures whether it happened.' },
   { q: 'How sure is Bylda about a pattern?', a: 'Every insight shows its sample size and a confidence level. Bylda says “associated with” unless the data supports cause, and it says so when there are too few closed deals to judge.' },
   { q: 'Will my reps feel watched?', a: 'Reps see their own brief, calls and progress. They never see peer leaderboards. Trust in the tool decides whether it gets used, so the product is built around it.' },
-  { q: 'Is the coaching a course?', a: 'No. Coaching is one focus at a time, the evidence for it, the rep’s acknowledgement and the measured result. No courses and no quizzes.' },
-  { q: 'How is Bylda priced?', a: 'Bylda is sold on a contract scoped to your team. There are no public plans or per seat prices. Request access and we will reach out to walk through your team, your call volume and what a rollout looks like.' },
+  { q: ‘Is the coaching a course?’, a: ‘No. Coaching is one focus at a time, the evidence for it, the rep’s acknowledgement and the measured result. No courses and no quizzes.’ },
+  { q: ‘How long before we see value?’, a: ‘Most teams see their first useful pattern in the first week of calls analyzed. The more calls you bring, the faster the patterns emerge — but Bylda surfaces findings as it goes, not only once a threshold is met. You are not waiting for a big reveal.’ },
+  { q: ‘How many reps or calls do we need?’, a: ‘There is no hard minimum. A team of four reps with one call each per week is enough to start seeing per-rep behavior and early patterns. The confidence and sample size on each finding grow as more calls come in, so you always know how much weight to give a result.’ },
+  { q: ‘What if the insights are not useful — are we locked in?’, a: ‘No. Bring one week of your team\’s real calls and pick a finding you doubt — listen to the timestamp Bylda cites and decide whether it is right. If the findings are not worth acting on, we stop there. No long pilot to unwind, no commitment to exit. You keep everything Bylda produced either way.’ },
+  { q: ‘How is Bylda priced?’, a: ‘Bylda is sold on a contract scoped to your team. There are no public plans or per seat prices. Request access and we will reach out to walk through your team, your call volume and what a rollout looks like.’ },
 ]
 
 export const FOOTER = [
