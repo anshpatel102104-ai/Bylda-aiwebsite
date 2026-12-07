@@ -132,7 +132,7 @@ function Stage() {
   const caption = beat >= 0 && beat <= 4 ? BEATS[beat] : null
   return (
     <div ref={ref} className="hero-stage" data-live={live || undefined} data-beat={beat} role="img"
-      aria-label={`Sample story: pricing objection at ${CALL.marker.time}. Behavior: the rep answered in 0.4 seconds and offered 12% off. Pattern: 4 of 6 price objections. Outcome: next step booked 41% with an interruption versus 72% without. Change: pause before you respond.`}>
+      aria-label={`Sample story: pricing objection at ${CALL.marker.time}. Behavior: the rep answered in 0.4 seconds and offered 12% off. Pattern: 4 of 6 price objections. Outcome: next step booked 41% with an interruption versus 72% without. Specific change: pause before you respond.`}>
       <ChromeRibbon variant={0} width={40} opacity={0.35} className="hero-ribbon" />
 
       <svg className="hero-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -205,9 +205,9 @@ export function Hero() {
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <h1 id="hero-title" className="display-hero">Know why revenue happens.</h1>
+          <h1 id="hero-title" className="display-hero">Your numbers tell you what. Bylda tells you why.</h1>
           <p className="hero-lede">
-            Bylda turns every sales call into behaviors, patterns and outcomes. Built for <RollingWord suffix="." />
+            Bylda reads every recorded call, names what costs deals, and gives each rep one specific behavior to change. Built for <RollingWord suffix="." />
           </p>
           <form className="hero-form" onSubmit={submit}>
             <label className="hero-label" htmlFor="hero-email">Work email</label>
