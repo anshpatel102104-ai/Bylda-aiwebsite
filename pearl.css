@@ -408,6 +408,13 @@ input[type="range"]::-moz-range-thumb { background: #fff; border: 1px solid var(
 .footer-focused-inner a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .waitlist-fit-note { color: var(--slate); }
 
+/* funnel-checks: check color designed for dark bg reads pale on pearl — override */
+.funnel-checks li::before { color: var(--good); }
+
+/* funnel-form-note: 0.65rem uppercase is too small to register — keep the quiet
+   tone but make it legible at light reading distance */
+.funnel-form-note { font-size: 0.75rem; letter-spacing: 0.06em; color: var(--slate); }
+
 /* ---------- one left edge: logo, hero and content share the content column ---------- */
 .nav-inner, .footer-inner, .waitlist-focus-grid { width: min(var(--max), 100% - 2 * var(--gutter)); }
 
