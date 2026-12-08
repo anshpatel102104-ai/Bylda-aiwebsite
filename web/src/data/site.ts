@@ -33,10 +33,10 @@ export const SOURCES = ['Your CRM', 'Your dialer', 'Your call recorder', 'Manual
 
 /** Proof points: the app's own architecture decisions, not marketing claims. */
 export const PROOF = [
-  { icon: 'gauge', text: 'Every insight shows its sample size and confidence.' },
-  { icon: 'scales', text: 'It says “associated with” unless the data supports cause.' },
-  { icon: 'target', text: 'Coaching is one focus at a time. No courses, no quizzes.' },
-  { icon: 'shield', text: 'Reps never see peer leaderboards.' },
+  { icon: 'gauge', text: 'Every insight shows sample size and confidence — evidence, not assertion.' },
+  { icon: 'scales', text: 'Bylda says “associated with,” not “causes,” unless the data earns it.' },
+  { icon: 'target', text: 'One coaching focus per rep: a specific behavior, the evidence, and a measured result.' },
+  { icon: 'shield', text: 'Reps see their own calls and progress. No peer rankings, no surveillance.' },
 ] as const
 
 export const LOOP = [
@@ -65,7 +65,7 @@ export const STATEMENT = 'Activities and outcomes are easy to count. The behavio
 
 export const MANIFESTO = {
   lines: ['Less guessing.', 'More coaching.', 'Your team, understood.'],
-  copy: 'Bylda reads every recorded call so you do not have to. It names the moment, shows the evidence and gives each rep one thing to change. Then it checks whether they did.',
+  copy: 'Bylda reads every recorded call so you do not have to. It names the moment, shows the evidence, and gives each rep one thing to change. Then it checks whether the behavior changed.',
 }
 
 /** Capabilities, grouped by the app's product loop. Status from the Figma sitemap legend. */
