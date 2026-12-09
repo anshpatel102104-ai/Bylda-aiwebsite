@@ -16,8 +16,10 @@ main > section { scroll-margin-top: 72px; }
   transition: transform var(--t-hover) var(--ease), opacity var(--t-hover) var(--ease);
 }
 .btn:active { transform: scale(.98); }
-.btn-ink { background: var(--ink); color: var(--pearl-0); }
-.btn-ink:hover { opacity: .88; }
+.btn-ink { background: var(--ink); color: var(--pearl-0); position: relative; overflow: hidden; }
+.btn-ink::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.12) 50%, transparent 75%); transform: translateX(-120%); transition: transform 500ms var(--ease); pointer-events: none; }
+.btn-ink:hover { opacity: 1; }
+.btn-ink:hover::after { transform: translateX(120%); }
 .btn-pearl { background: var(--pearl-0); color: var(--ink); }
 .btn-pearl:hover { opacity: .9; }
 .btn-line { background: transparent; color: var(--text); border-color: var(--hairline-strong); }
@@ -35,8 +37,8 @@ main > section { scroll-margin-top: 72px; }
 .status-tag[data-status='concept'] { color: var(--signal-info-ink); background: var(--signal-info-bg); border-color: transparent; }
 .hc-diamond { display: inline-block; width: 7px; height: 7px; background: var(--signal-attention); rotate: 45deg; margin-right: 8px; flex: none; }
 
-/* Scroll reveal: once, fade plus 24px rise, 60ms stagger. Only once JS runs. */
-html.js .rv { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity var(--t-scroll) var(--ease), transform var(--t-scroll) var(--ease); transition-delay: calc(var(--i, 0) * 60ms); }
+/* Scroll reveal: once, fade plus 24px rise, 80ms stagger. Only once JS runs. */
+html.js .rv { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity var(--t-scroll) var(--ease), transform var(--t-scroll) var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
 html.js .rv.in { opacity: 1; transform: none; }
 
 /* ---------- Nav ---------- */
@@ -44,8 +46,10 @@ html.js .rv.in { opacity: 1; transform: none; }
 .nav { position: sticky; top: 0; z-index: 40; background: rgba(248, 247, 245, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--hairline); opacity: 0; transition: opacity var(--t-base) var(--ease); }
 .nav[data-scrolled]::after { opacity: 1; }
-.nav-bar { display: flex; align-items: center; gap: 24px; height: 64px; }
-.nav-logo { display: inline-flex; text-decoration: none; }
+.nav[data-scrolled] .nav-bar { height: 54px; }
+.nav[data-scrolled] .nav-logo { transform: scale(.88); transform-origin: left center; }
+.nav-bar { display: flex; align-items: center; gap: 24px; height: 64px; transition: height var(--t-base) var(--ease); }
+.nav-logo { display: inline-flex; text-decoration: none; transition: transform var(--t-base) var(--ease); }
 .nav-links { display: flex; gap: 4px; margin-left: 20px; }
 .nav-link {
   display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: var(--r-pill);
@@ -231,6 +235,15 @@ html.seq .hero-stage:not([data-live]) :is(.hc, .hl, .hero-steps) { opacity: 0; a
   font: 600 9.5px var(--font-data); letter-spacing: .07em; text-transform: uppercase; color: var(--text-2); background: rgba(255, 255, 255, .8); border: 1px solid var(--hairline);
 }
 
+/* Hero entrance: staggered after mount. h1 stays at opacity 1 (preserves LCP). Collapses under reduced motion. */
+html.js .hero-copy > *:nth-child(1) { transform: translate3d(0, 22px, 0); transition: transform 650ms var(--ease) 60ms; }
+html.js .hero-copy > *:nth-child(2) { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 650ms var(--ease) 160ms, transform 650ms var(--ease) 160ms; }
+html.js .hero-copy > *:nth-child(3) { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 650ms var(--ease) 260ms, transform 650ms var(--ease) 260ms; }
+html.js .hero-copy > *:nth-child(4) { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 650ms var(--ease) 360ms, transform 650ms var(--ease) 360ms; }
+html.js .hero[data-entered] .hero-copy > * { opacity: 1; transform: none; }
+html.js .hero-stage { opacity: 0; transform: translate3d(16px, 8px, 0) scale(.99); transition: opacity 900ms var(--ease) 150ms, transform 900ms var(--ease) 150ms; }
+html.js .hero[data-entered] .hero-stage { opacity: 1; transform: none; }
+
 /* ---------- Showreel section ---------- */
 .showreel-section { padding: clamp(32px, 4vw, 64px) 0 clamp(40px, 5vw, 72px); }
 .showreel-h { font-size: clamp(36px, 4.6vw, 64px); max-width: 16ch; margin: 0 0 clamp(28px, 4vw, 44px); }
@@ -244,7 +257,7 @@ html.seq .hero-stage:not([data-live]) :is(.hc, .hl, .hero-steps) { opacity: 0; a
   border: 1px solid var(--hairline-strong); background: rgba(255, 255, 255, .55); color: var(--text-2); font: 500 14px var(--font-product); white-space: nowrap;
 }
 .proof-points { list-style: none; margin: 40px 0 0; padding: 32px 0 0; border-top: 1px solid var(--hairline); display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; align-items: start; }
-.proof-points li { display: grid; gap: 12px; align-content: start; font-size: 15px; line-height: 1.45; color: var(--text); }
+.proof-points li { display: grid; gap: 14px; align-content: start; font-size: 15px; line-height: 1.45; color: var(--text); padding: 20px; border-radius: var(--r-lg); transition: transform var(--t-card) var(--ease); }
 .proof-points svg { color: var(--chrome-500); }
 
 /* ---------- Loop cards ---------- */
@@ -256,7 +269,7 @@ html.seq .hero-stage:not([data-live]) :is(.hc, .hl, .hero-steps) { opacity: 0; a
   position: relative; display: flex; flex-direction: column; gap: 18px;
   min-height: 360px; padding: 20px; border-radius: var(--r-xl); text-decoration: none; color: var(--text);
   background: var(--pearl-50); border: 1px solid var(--hairline); overflow: hidden;
-  transition: transform var(--t-card) var(--ease), opacity var(--t-scroll) var(--ease);
+  transition: transform var(--t-card) var(--ease), box-shadow var(--t-card) var(--ease), opacity var(--t-scroll) var(--ease);
 }
 .lc-stage {
   position: relative; flex: none; height: 230px; overflow: hidden; margin: -20px -20px 0; padding: 20px 20px 0;
@@ -269,6 +282,7 @@ html.seq .hero-stage:not([data-live]) :is(.hc, .hl, .hero-steps) { opacity: 0; a
 .lc-back { opacity: .92; }
 .lc-front { position: absolute; z-index: 2; transition: transform var(--t-card) var(--ease); }
 .lc-chip { left: calc(50% - 240px * var(--z) + 4px); top: 150px; display: inline-flex; align-items: center; height: 34px; padding: 0 14px 0 12px; border-radius: var(--r-pill); background: var(--ink); color: var(--pearl-0); font-size: 13px; box-shadow: 0 12px 24px -12px rgba(11, 11, 12, .55); white-space: nowrap; }
+.lc:hover { transform: translate3d(0, -4px, 0); }
 .lc:hover .lc-frag { transform: translate3d(0, -12px, 0); }
 .lc:hover .lc-front { transform: translate3d(0, -6px, 0) scale(1.03); }
 .lc-copy { flex: 1; display: flex; flex-direction: column; }
@@ -479,6 +493,8 @@ html[data-paused] *, html[data-paused] *::before, html[data-paused] *::after { a
   .sw { animation: none !important; color: var(--pearl-0) !important; }
   .mf-strip { animation: none !important; transform: scaleX(1) !important; }
   html.js .rv { opacity: 1; transform: none; transition: none; }
+  html.js .hero-copy > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html.js .hero-stage { opacity: 1 !important; transform: none !important; transition: none !important; }
   .hc { translate: none !important; }
 }
 
@@ -585,7 +601,7 @@ body { background: #f4f2ee; }
 .proof { border-top-color: rgba(255, 255, 255, .7); }
 
 /* Glass surfaces. */
-.hero-stage, .lc, .lc-behavior, .tour-stage, .role-manager, .mf-right, .og, .help-btn {
+.hero-stage, .lc, .lc-behavior, .tour-stage, .role-manager, .mf-right, .og, .help-btn, .proof-points li {
   background: var(--glass-fill);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-shadow);
@@ -614,10 +630,11 @@ body { background: #f4f2ee; }
   opacity: 0; transform: translate3d(-30%, 0, 0); transition: opacity var(--t-card) var(--ease), transform 900ms var(--ease);
 }
 .lc:hover::before, .role-manager:hover::before { opacity: 1; transform: translate3d(30%, 0, 0); }
+.proof-points li:hover { transform: translate3d(0, -2px, 0); }
 
 /* Phones: keep blur on the nav only, and hold the pearl still. */
 @media (max-width: 900px) {
-  .hero-stage, .lc, .tour-stage, .role-manager, .mf-right, .og { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(150deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .58)); }
+  .hero-stage, .lc, .tour-stage, .role-manager, .mf-right, .og, .proof-points li { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(150deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .58)); }
   .pearl-tint, .pearl-sheen { animation: none; will-change: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -625,7 +642,7 @@ body { background: #f4f2ee; }
   .lc::before, .role-manager::before { display: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .hero-stage, .lc, .tour-stage, .role-manager, .mf-right, .og, .nav, .mm, .dd, .help-pop, .modal-card, .drawer { background: var(--pearl-0); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero-stage, .lc, .tour-stage, .role-manager, .mf-right, .og, .proof-points li, .nav, .mm, .dd, .help-pop, .modal-card, .drawer { background: var(--pearl-0); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .pearl-sheen, .pearl-tint { display: none; }
 }
 

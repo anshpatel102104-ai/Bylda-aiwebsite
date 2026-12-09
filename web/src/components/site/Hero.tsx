@@ -196,13 +196,18 @@ function Stage() {
 }
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const id = window.setTimeout(() => sectionRef.current?.setAttribute('data-entered', ''), 100)
+    return () => window.clearTimeout(id)
+  }, [])
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const email = String(new FormData(e.currentTarget).get('email') ?? '')
     openAccess(email, 'hero')
   }
   return (
-    <section id="top" className="hero" aria-labelledby="hero-title">
+    <section ref={sectionRef} id="top" className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <h1 id="hero-title" className="display-hero">Know why revenue happens.</h1>
