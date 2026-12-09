@@ -33,10 +33,10 @@ export const SOURCES = ['Your CRM', 'Your dialer', 'Your call recorder', 'Manual
 
 /** Proof points: the app's own architecture decisions, not marketing claims. */
 export const PROOF = [
-  { icon: 'gauge', text: 'Every insight shows its sample size and confidence.' },
-  { icon: 'scales', text: 'It says “associated with” unless the data supports cause.' },
-  { icon: 'target', text: 'Coaching is one focus at a time. No courses, no quizzes.' },
-  { icon: 'shield', text: 'Reps never see peer leaderboards.' },
+  { icon: 'gauge', text: 'Every insight shows its sample size. No black-box scoring.' },
+  { icon: 'scales', text: 'Claims are only as strong as the data. Bylda shows you both.' },
+  { icon: 'target', text: 'One coaching focus per rep. Not a curriculum — a single next change.' },
+  { icon: 'shield', text: 'Reps see only their own data. Never a peer ranking.' },
 ] as const
 
 export const LOOP = [
@@ -50,7 +50,7 @@ export const LOOP = [
 /** Role map from the Product Architecture page. */
 export const ROLES = {
   manager: {
-    tagline: 'For managers. See the pattern.',
+    tagline: 'For sales managers. Know who to coach and why.',
     question: 'What should I coach today, and did it work?',
     points: ['Home feed: what needs attention and who to coach', 'Team, rep profiles and calls', 'Behavior detail and patterns', 'Assign coaching and measure the change', 'A two minute daily brief, in app and by email'],
   },

@@ -46,7 +46,7 @@ export function LoopCards() {
             </a>
           ))}
         </div>
-        <p className="loop-close rv">Then Bylda closes the loop: one change per rep, measured on the calls that follow.</p>
+        <p className="loop-close rv">Then Bylda closes the loop: one specific change per rep, delivered where they start the day — and measured on every call that follows.</p>
       </div>
     </section>
   )
