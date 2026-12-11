@@ -124,6 +124,8 @@ export const FAQ: ReadonlyArray<{ q: string; a: string }> = [
   { q: 'How sure is Bylda about a pattern?', a: 'Every insight shows its sample size and a confidence level. Bylda says “associated with” unless the data supports cause, and it says so when there are too few closed deals to judge.' },
   { q: 'Will my reps feel watched?', a: 'Reps see their own brief, calls and progress. They never see peer leaderboards. Trust in the tool decides whether it gets used, so the product is built around it.' },
   { q: 'Is the coaching a course?', a: 'No. Coaching is one focus at a time, the evidence for it, the rep’s acknowledgement and the measured result. No courses and no quizzes.' },
+  { q: 'What happens after I request access?', a: 'We review requests in batches and email when we have capacity for your team size and industry. The first conversation is a 30-minute walkthrough call covering your call setup, volume, and what you want to change. If it looks like a fit, we run a one-week pilot with real recordings. No long-term commitment required, and you keep the output either way.' },
+  { q: "What if Bylda's findings don't match what we know about our team?", a: "Every finding links to the exact moment in the call it came from — a timestamp you can replay in under a minute. If the finding is wrong, you will hear why immediately. If it is right, you have a disagreement with your own intuition worth resolving. Every claim is checkable because we do not want you trusting findings you cannot verify." },
   { q: 'How is Bylda priced?', a: 'Bylda is sold on a contract scoped to your team. There are no public plans or per seat prices. Request access and we will reach out to walk through your team, your call volume and what a rollout looks like.' },
 ]
 
