@@ -329,6 +329,8 @@ a.glass:hover { transform: translateY(-2px); }
   color: var(--ink); box-shadow: none; padding: 0.8rem 1.1rem;
 }
 .field textarea { border-radius: 16px; }
+/* Select: pill radius (999px) causes visual artifacts on dropdown controls; card radius matches the glass surface language */
+.field select { border-radius: 12px; }
 .field input::placeholder, .field textarea::placeholder { color: var(--silver-500); }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(11, 11, 12, 0.1); }
 input[type="range"] { background: linear-gradient(90deg, var(--ink) var(--p, 50%), var(--silver-200) var(--p, 50%)); }
@@ -407,6 +409,8 @@ input[type="range"]::-moz-range-thumb { background: #fff; border: 1px solid var(
 .footer-focused-inner a { color: var(--ink); }
 .footer-focused-inner a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .waitlist-fit-note { color: var(--slate); }
+/* os.css sets funnel-checks ✓ to #55c895, a mint designed for dark grounds; on pearl it fails WCAG AA (~2:1). Use --good (#25684b ≈ 5.3:1). */
+.funnel-checks li::before { color: var(--good); }
 
 /* ---------- one left edge: logo, hero and content share the content column ---------- */
 .nav-inner, .footer-inner, .waitlist-focus-grid { width: min(var(--max), 100% - 2 * var(--gutter)); }
