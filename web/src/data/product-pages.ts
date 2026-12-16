@@ -123,7 +123,7 @@ export const PRODUCT_PAGES: ReadonlyArray<ProductPage> = [
     lede: 'A behavior profile sets one rep’s habits against the team median and against their own baseline, with the eight-week trend behind every number.',
     question: 'What are this rep’s strengths and leaks?',
     metaTitle: 'Rep behavior profiles: strengths and leaks over 30 days | Bylda',
-    metaDescription: 'Bylda behavior profiles compare each sales rep with the team median and their own baseline across 30 days of calls, tagging strengths, leaks and the trend behind them.',
+    metaDescription: 'Bylda behavior profiles compare each sales rep with the team median and their 30-day baseline, tagging strengths, leaks and the trend behind them.',
     steps: [
       { title: 'Calls add up', text: 'Every analyzed call adds to the rep’s behaviors. Jordan’s profile draws on 38 calls in 30 days.' },
       { title: 'Compared two ways', text: 'Against the team median, and against the rep’s own baseline, so a change shows even when the whole team moves.' },
@@ -324,7 +324,7 @@ export const PRODUCT_PAGES: ReadonlyArray<ProductPage> = [
     lede: 'The behavioral outcome graph would join every event, behavior, pattern and outcome Bylda sees into one map you can explore. It is direction, not product.',
     question: 'Which behaviors travel with which outcomes, across everything?',
     metaTitle: 'Behavioral outcome graph (concept) | Bylda',
-    metaDescription: 'A concept for Bylda: one explorable graph linking call events, rep behaviors, patterns and outcomes, each link carrying its sample size and confidence. Not in the product.',
+    metaDescription: 'Concept: an explorable graph linking call events, rep behaviors, patterns and outcomes, each link carrying its sample size and confidence. Not in the product.',
     steps: [
       { title: 'Nodes', text: 'An event on a call, the behaviors it reveals, the pattern they belong to, and the outcomes that follow.' },
       { title: 'Edges', text: 'Each link would carry its sample size and confidence, under the same rules as today’s product.' },
