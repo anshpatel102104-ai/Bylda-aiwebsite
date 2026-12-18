@@ -1,7 +1,7 @@
 import { type FormEvent } from 'react'
 import { ChromeRibbon } from '../../brand/ChromeRibbon'
 import { Logo, Mark } from '../../brand/Logo'
-import { CTA, FOOTER } from '../../data/site'
+import { CTA_NOTE, FOOTER, HERO_CTA } from '../../data/site'
 import { setPauseAnimations, usePauseAnimations } from '../../lib/prefs'
 import { useSeen } from '../../lib/reveal'
 import { openAccess } from '../../lib/site-store'
@@ -17,12 +17,13 @@ export function FinalCta() {
       <ChromeRibbon variant={1} width={38} opacity={0.22} className="final-ribbon" />
       <div className="wrap final-inner">
         <Mark size={150} className="final-mark" />
-        <h2 id="final-title" className="display-l">See the behavior behind the number.</h2>
+        <h2 id="final-title" className="display-l">Find the behavior costing you deals.</h2>
         <form className="hero-form final-form" onSubmit={submit}>
           <label className="hero-label" htmlFor="final-email">Work email</label>
           <input id="final-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" />
-          <button type="submit" className="btn btn-pearl">{CTA}</button>
+          <button type="submit" className="btn btn-pearl">{HERO_CTA}</button>
         </form>
+        <p className="hero-micro">{CTA_NOTE}</p>
       </div>
     </section>
   )

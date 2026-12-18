@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr'
 import { ChromeRibbon } from '../../brand/ChromeRibbon'
-import { AUDIENCES, CTA } from '../../data/site'
+import { AUDIENCES, CTA_NOTE, HERO_CTA } from '../../data/site'
 import { CALL, FOCUS, PATTERN } from '../../data/sample'
 import { openAccess } from '../../lib/site-store'
 import { usePauseAnimations, useReducedMotion } from '../../lib/prefs'
@@ -205,15 +205,16 @@ export function Hero() {
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <h1 id="hero-title" className="display-hero">Know why revenue happens.</h1>
+          <h1 id="hero-title" className="display-hero">See exactly why your reps win and lose deals.</h1>
           <p className="hero-lede">
-            Bylda turns every sales call into behaviors, patterns and outcomes. Built for <RollingWord suffix="." />
+            Bylda reads every sales call, finds the behaviors costing you deals, and gives each rep one change to make. Then it measures whether it worked. Built for <RollingWord suffix="." />
           </p>
           <form className="hero-form" onSubmit={submit}>
             <label className="hero-label" htmlFor="hero-email">Work email</label>
             <input id="hero-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" />
-            <button type="submit" className="btn btn-ink">{CTA}</button>
+            <button type="submit" className="btn btn-ink">{HERO_CTA}</button>
           </form>
+          <p className="hero-micro">{CTA_NOTE}</p>
           <a className="reel-link" href="#showreel">
             <span className="reel-live" aria-hidden="true"><i /><i /><i /></span>
             Watch it run, no clicks needed

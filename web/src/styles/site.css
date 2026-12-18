@@ -125,6 +125,7 @@ html[data-drawer] { overflow: hidden; }
 .roll-word[data-state='out'] { opacity: 0; transform: translate3d(0, -60%, 0); }
 .hero-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; max-width: 460px; }
 .hero-label { grid-column: 1 / -1; font-size: 13px; font-weight: 500; color: var(--text-2); }
+.hero-micro { margin: 10px 0 0; font-size: 13px; color: var(--text-2); }
 .hero-form input {
   height: 48px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--hairline-strong); background: #fff;
   font: 400 16px var(--font-product); color: var(--ink); min-width: 0;

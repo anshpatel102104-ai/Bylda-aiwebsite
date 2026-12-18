@@ -14,6 +14,9 @@ import { GROUP_BLURB, GROUPS, PRODUCT_PAGES, productHref } from './product-pages
 export type Status = 'v1' | 'roadmap' | 'concept'
 
 export const CTA = 'Request access'
+/** Outcome-led label for the hero and closing forms; the modal and nav keep the plain CTA. */
+export const HERO_CTA = 'See where deals leak'
+export const CTA_NOTE = 'Access is by request. Work email only.'
 
 export const AUDIENCES = ['sales managers', 'revenue leaders', 'enablement teams', 'sales reps'] as const
 

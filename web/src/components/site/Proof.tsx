@@ -14,10 +14,7 @@ export function Proof() {
   return (
     <section ref={ref} className="proof" aria-labelledby="proof-title">
       <div className="wrap">
-        <h2 id="proof-title" className="proof-title rv">Works with the tools your team already records&nbsp;in</h2>
-        <ul className="sources rv" aria-label="Sources Bylda reads">
-          {SOURCES.map(s => <li key={s} className="marquee-item">{s}</li>)}
-        </ul>
+        <h2 id="proof-title" className="proof-title rv">Evidence you can defend in a deal review</h2>
         <ul className="proof-points">
           {PROOF.map((p, i) => {
             const Icon = ICONS[p.icon]
@@ -28,6 +25,10 @@ export function Proof() {
               </li>
             )
           })}
+        </ul>
+        <p className="proof-title rv">Reads from the tools your team already records&nbsp;in</p>
+        <ul className="sources rv" aria-label="Sources Bylda reads">
+          {SOURCES.map(s => <li key={s} className="marquee-item">{s}</li>)}
         </ul>
       </div>
     </section>
