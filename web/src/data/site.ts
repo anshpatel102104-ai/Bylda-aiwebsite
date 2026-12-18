@@ -124,7 +124,11 @@ export const FAQ: ReadonlyArray<{ q: string; a: string }> = [
   { q: 'How sure is Bylda about a pattern?', a: 'Every insight shows its sample size and a confidence level. Bylda says “associated with” unless the data supports cause, and it says so when there are too few closed deals to judge.' },
   { q: 'Will my reps feel watched?', a: 'Reps see their own brief, calls and progress. They never see peer leaderboards. Trust in the tool decides whether it gets used, so the product is built around it.' },
   { q: 'Is the coaching a course?', a: 'No. Coaching is one focus at a time, the evidence for it, the rep’s acknowledgement and the measured result. No courses and no quizzes.' },
-  { q: 'How is Bylda priced?', a: 'Bylda is sold on a contract scoped to your team. There are no public plans or per seat prices. Request access and we will reach out to walk through your team, your call volume and what a rollout looks like.' },
+  { q: 'Can we trial it before committing?', a: 'Yes. Bring one week of your team\u2019s real conversations. Pick a finding you doubt, listen to the timestamp Bylda cites, and decide whether it is right. If the findings are not useful, we stop. There is no long pilot to unwind, and you keep everything Bylda produced either way.' },
+  { q: 'How long does implementation take?', a: 'Most teams are live in an afternoon. Point Bylda at where your calls already live (your CRM, dialer or recorder) or upload recordings. There is no data migration because Bylda works alongside the CRM you already have.' },
+  { q: 'What if our CRM data is a mess?', a: 'That is the normal starting condition and not a blocker. Bylda reads conversations, not your existing records, so poor CRM data does not degrade the analysis.' },
+  { q: 'Is our conversation data used to train AI models?', a: 'Never. Your conversations are not used to train shared or third-party models.' },
+  { q: 'How is Bylda priced?', a: 'Bylda is sold on a contract scoped to your team. There are no public plans or per seat prices. Request access and we will reach out to walk through your team, your call volume and what a rollout looks like. Before any contract, you can test it on one week of your own calls.' },
 ]
 
 export const FOOTER = [
