@@ -205,15 +205,16 @@ export function Hero() {
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <h1 id="hero-title" className="display-hero">Know why revenue happens.</h1>
+          <h1 id="hero-title" className="display-hero">Find the call behavior that is costing you deals.</h1>
           <p className="hero-lede">
-            Bylda turns every sales call into behaviors, patterns and outcomes. Built for <RollingWord suffix="." />
+            Bylda reads every recorded call, shows which behaviors win or lose deals, and gives each rep one change for the next call. Built for <RollingWord suffix="." />
           </p>
           <form className="hero-form" onSubmit={submit}>
             <label className="hero-label" htmlFor="hero-email">Work email</label>
             <input id="hero-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" />
             <button type="submit" className="btn btn-ink">{CTA}</button>
           </form>
+          <p className="hero-note">Scoped to your team and call volume. No seat pricing, no new workflow for reps.</p>
           <a className="reel-link" href="#showreel">
             <span className="reel-live" aria-hidden="true"><i /><i /><i /></span>
             Watch it run, no clicks needed
