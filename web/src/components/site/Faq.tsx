@@ -27,7 +27,7 @@ export function Faq() {
                   </button>
                 </h3>
                 <div id={`faq-${i}`} role="region" aria-labelledby={`faq-h-${i}`} className="acc-panel">
-                  <div className="acc-inner"><p>{f.a}</p></div>
+                  <div className="acc-inner"><p>{f.a}{f.more && <> <a className="faq-more" href={f.more.href}>{f.more.label}</a></>}</p></div>
                 </div>
               </div>
             )

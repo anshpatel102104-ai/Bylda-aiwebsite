@@ -117,14 +117,16 @@ export const CAPABILITIES: ReadonlyArray<{ group: string; line: string; items: R
   },
 ]
 
-export const FAQ: ReadonlyArray<{ q: string; a: string }> = [
-  { q: 'What is Bylda?', a: 'Bylda is behavioral sales intelligence software. It turns recorded sales calls and CRM activity into behaviors, patterns and outcomes, gives each rep one change to make, and measures whether the behavior changed.' },
-  { q: 'What does Bylda analyze?', a: 'Recorded sales calls, as transcript and audio with speakers split, alongside CRM activity. Calls can come from your recorder or dialer, or be uploaded by hand.' },
-  { q: 'How is this different from conversation intelligence?', a: 'Conversation intelligence tells you what was said. Bylda names the behavior behind it, connects it to outcomes across calls, gives the rep one change and measures whether it happened.' },
+export const FAQ: ReadonlyArray<{ q: string; a: string; more?: { label: string; href: string } }> = [
+  { q: 'What is Bylda?', a: 'Bylda is behavioral sales intelligence software. It turns recorded sales calls and CRM activity into behaviors, patterns and outcomes, gives each rep one change to make, and measures whether the behavior changed.', more: { label: 'What is behavioral sales intelligence?', href: '/behavioral-sales-intelligence' } },
+  { q: 'What does Bylda analyze?', a: 'Recorded sales calls, as transcript and audio with speakers split, alongside CRM activity. Calls can come from your recorder or dialer, or be uploaded by hand.', more: { label: 'See supported sources and CRMs', href: '/integrations' } },
+  { q: 'How is this different from conversation intelligence?', a: 'Conversation intelligence tells you what was said. Bylda names the behavior behind it, connects it to outcomes across calls, gives the rep one change and measures whether it happened.', more: { label: 'Conversation intelligence vs behavioral intelligence', href: '/conversation-intelligence' } },
   { q: 'How sure is Bylda about a pattern?', a: 'Every insight shows its sample size and a confidence level. Bylda says “associated with” unless the data supports cause, and it says so when there are too few closed deals to judge.' },
   { q: 'Will my reps feel watched?', a: 'Reps see their own brief, calls and progress. They never see peer leaderboards. Trust in the tool decides whether it gets used, so the product is built around it.' },
-  { q: 'Is the coaching a course?', a: 'No. Coaching is one focus at a time, the evidence for it, the rep’s acknowledgement and the measured result. No courses and no quizzes.' },
-  { q: 'How is Bylda priced?', a: 'Bylda is sold on a contract scoped to your team. There are no public plans or per seat prices. Request access and we will reach out to walk through your team, your call volume and what a rollout looks like.' },
+  { q: 'Is the coaching a course?', a: 'No. Coaching is one focus at a time, the evidence for it, the rep’s acknowledgement and the measured result. No courses and no quizzes.', more: { label: 'How AI sales coaching works in Bylda', href: '/ai-sales-coaching' } },
+  { q: 'Does Bylda replace Gong or Clari?', a: 'Not necessarily. Gong records and searches calls, and Clari forecasts the number. Bylda sits on top of recorded calls and names the behaviors behind the result, then gives each rep one change and measures it. Many teams run it alongside a recorder or forecasting tool.', more: { label: 'Compare Bylda with Gong', href: '/gong-alternative' } },
+  { q: 'Which CRMs and call tools does Bylda work with?', a: 'Bylda reads calls and activity from your CRM (Salesforce or HubSpot), your dialer or call recorder, or a manual upload, so there is no migration. Writing back to the CRM is on the roadmap.', more: { label: 'Salesforce integration', href: '/integrations/salesforce' } },
+  { q: 'How is Bylda priced?', a: 'Bylda is sold on a contract scoped to your team. There are no public plans or per seat prices. Request access and we will reach out to walk through your team, your call volume and what a rollout looks like.', more: { label: 'See how a rollout works', href: '/how-it-works' } },
 ]
 
 export const FOOTER = [

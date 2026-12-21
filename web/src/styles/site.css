@@ -405,6 +405,8 @@ html.js .roles[data-spot] .role.rv[data-spot] { opacity: 1; transform: scale(1.0
 .faq-intro p { margin: 0; color: var(--text-2); font-size: 15.5px; line-height: 1.55; max-width: 26ch; }
 .faq-head { grid-template-columns: 1fr auto; }
 .faq-head .acc-title { font: 500 18px var(--font-product); letter-spacing: -0.01em; }
+.faq-more { color: var(--text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.faq-more:hover { text-decoration-thickness: 2px; }
 .faq .acc-inner p { margin: 0 0 20px; max-width: 60ch; color: var(--text-2); font-size: 15.5px; line-height: 1.55; }
 
 /* ---------- Final CTA ---------- */
