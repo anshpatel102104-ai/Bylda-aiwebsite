@@ -163,11 +163,11 @@ body::after { display: none; }
 .kicker, .crumbs, .sysline, .field label, .footer-col .footer-h, .cmp thead th, .chip, .window-title {
   font-family: var(--font-brand);
 }
-.kicker { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; color: var(--silver-600); }
+.kicker { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: var(--silver-600); }
 .kicker::before { background: var(--silver-300); width: 1.6em; }
 .mono { font-family: var(--font-product); font-variant-numeric: tabular-nums; }
 .muted { color: var(--silver-600); }
-.crumbs { font-size: 11px; letter-spacing: 0.12em; }
+.crumbs { font-size: 12px; letter-spacing: 0.1em; }
 .crumbs a:hover { color: var(--ink); }
 
 /* ---------- nav: the homepage bar ---------- */
@@ -268,8 +268,11 @@ body::after { display: none; }
 .nav .btn--sm { height: 38px; padding: 0 18px; font-size: 14px; }
 
 .menu { background: rgba(248, 247, 245, 0.97); }
-.menu a { font-family: var(--font-brand); font-weight: 500; letter-spacing: -0.03em; color: var(--silver-600); }
-.menu a:hover, .menu a[aria-current="page"] { color: var(--ink); }
+.menu a { font-family: var(--font-brand); font-weight: 500; letter-spacing: -0.03em; color: var(--ink); }
+/* Phones have no hover, so every link reads at full ink; the current page is marked by an underline, not by the others being dimmed. */
+.menu a:hover { opacity: 0.7; }
+.menu a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.menu a { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
 
 /* ---------- buttons: black pill, line pill ---------- */
 .btn {
