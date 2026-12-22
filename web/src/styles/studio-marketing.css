@@ -387,22 +387,9 @@ summary,
 [data-paused] .opening[data-enter] .intro {
   animation: none;
 }
-.email-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px 8px;
-  max-width: 510px;
-  margin: 22px 0 0;
-  text-align: left;
-}
-.email-form input {
-  background: transparent;
-  border: 1px solid #bfbeb5;
-  border-radius: 6px;
-  min-width: 0;
-  flex: 1;
-  padding: 0 15px;
-  height: 50px;
+.intro > .btn {
+  margin-top: 22px;
+  min-height: 50px;
 }
 .imprint {
   width: min(100%, 590px);
@@ -1320,9 +1307,6 @@ html[data-modal] {
     margin: 0;
     gap: 18px;
   }
-  .email-form .btn {
-    padding-inline: 14px;
-  }
   .footer-links {
     grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
     gap: 16px;
@@ -1443,22 +1427,16 @@ html[data-modal] {
   .intro .lede {
     margin-inline: auto;
   }
+  .intro > .btn {
+    width: min(100%, 420px);
+    margin-top: 18px;
+  }
   .imprint {
     max-width: 460px;
   }
   .lede {
     font-size: 17px;
     line-height: 1.45;
-  }
-  .email-form {
-    max-width: 420px;
-  }
-  .email-form input {
-    height: 46px;
-    padding-inline: 11px;
-  }
-  .email-form .btn {
-    padding-inline: 12px;
   }
   .arrows {
     gap: 10px;
@@ -1697,16 +1675,9 @@ html[data-modal] {
 .hero-grid,
 .intro,
 .imprint,
-.email-form,
 .faq > .wrap > *,
 .detail-lead > * {
   min-width: 0;
-}
-.email-form input {
-  width: 100%;
-}
-.email-form input::placeholder {
-  color: #62645d;
 }
 @media (max-width: 740px) {
   .faq > .wrap,
@@ -1730,41 +1701,12 @@ html[data-modal] {
   }
 }
 
-.email-form label {
-  grid-column: 1 / -1;
-  color: #494a42;
-  font-size: 14px;
-  font-weight: 500;
-}
-
 @media (max-width: 740px) {
-  .email-form {
-    margin: 13px auto 0;
-    gap: 4px 6px;
-  }
   .behavior-metrics dt {
     font-size: clamp(12px, 3.65cqi, 14px);
   }
   .imprint-summary h2 {
     font-size: 17px;
-  }
-  .email-form input::placeholder {
-    font-size: 15px;
-  }
-  .email-form .btn {
-    font-size: 15px;
-  }
-}
-@media (max-width: 440px), (min-width: 741px) and (max-width: 900px) {
-  .email-form {
-    grid-template-columns: 1fr;
-    gap: 7px;
-  }
-}
-@media (max-width: 440px) {
-  .email-form label,
-  .email-form input {
-    text-align: center;
   }
 }
 @media (max-width: 380px) {

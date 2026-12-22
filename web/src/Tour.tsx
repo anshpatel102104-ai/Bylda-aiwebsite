@@ -12,7 +12,6 @@ import { useState } from "react";
 import { Imprint } from "./brand/Edition";
 import { href, questions } from "./catalog";
 import { CTA } from "./Chrome";
-import { openAccess } from "./lib/site-store";
 
 import {
   sampleBehaviors,
@@ -35,28 +34,7 @@ export function Hero() {
             and next steps. It coaches each rep on what to say next and
             refines your scripts to convert more leads.
           </p>
-          <form
-            className="email-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              openAccess(
-                String(new FormData(e.currentTarget).get("email") || ""),
-                "hero",
-              );
-            }}
-          >
-            <label htmlFor="work">Work email</label>
-            <input
-              name="email"
-              type="email"
-              id="work"
-              placeholder="you@company.com"
-              autoComplete="email"
-            />
-            <button className="btn btn-ink">
-              Get Bylda for my team
-            </button>
-          </form>
+          <CTA source="hero" />
         </div>
         <div
           className="imprint"
