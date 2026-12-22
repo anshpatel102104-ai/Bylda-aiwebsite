@@ -63,6 +63,22 @@
 }
 .sr-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
 .sr-bg { position: absolute; inset: 0; background: var(--bg); }
+.sr .fc {
+  --focus-ink: var(--ink);
+  --focus-muted: #5b4046;
+  --focus-spark: var(--accent);
+  box-shadow: inset 0 0 0 1px #8d24362e;
+}
+.sr .fc-head { font-size: 23px; font-weight: 500; }
+.sr .fc .f-label { font-size: 11px; }
+.sr .fc-cols p { font-size: 15px; }
+.sr .fc-big { color: var(--wine); }
+.sr .fc-actions { margin-top: 18px; }
+.sr .fc-compact { padding: 18px 22px 14px; }
+.sr .fc-compact .fc-head { margin: 10px 0 14px; }
+.sr .fc-compact .fc-cols { gap: 10px; }
+.sr .fc-compact .fc-big { margin-top: 6px; }
+.sr .fc-compact .fc-actions { margin-top: 14px; }
 .sr-bg[data-env='black'] { background: radial-gradient(110% 85% at 28% 18%, #1c1c20 0%, #121214 48%, #0b0b0c 100%); }
 /* One dark atmosphere, the light source drifts per chapter so handoffs read as camera moves, not cuts. */
 .sr-bg[data-env='black'][data-i='1'] { background: radial-gradient(110% 85% at 72% 14%, #1d1d21 0%, #121214 50%, #0b0b0c 100%); }

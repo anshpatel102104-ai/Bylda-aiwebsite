@@ -12,7 +12,7 @@ export function Signature({ wordmarkOnly = false }: { wordmarkOnly?: boolean }) 
         <path d="M131 19.3q.9-7.4 11-7.4c7.4 0 10.7 3.2 10.7 9.6v13h-6.8V32q-2.5 3.2-7.8 3.2c-9.6 0-10.5-12-.9-13.6l8.4-1.3q0-3.6-4-3.6-3.2 0-3.9 2.6Zm14.7 5-5.8 1c-4 .7-3.8 5 .4 5 3.3 0 5.4-2.3 5.4-6Z" />
       </g>
       {!wordmarkOnly && (
-        <g fill="var(--accent,#8d2436)" transform="translate(2 0) skewX(-12)">
+        <g className="ed-sign-mark" fill="var(--accent,#8d2436)" transform="translate(2 0) skewX(-12)">
           <path d="M5 19 12 13V37L5 31Z" />
           <path d="M14.5 11 21.5 5V37H14.5Z" />
           <path d="M24 5 31 10V32L24 37Z" />

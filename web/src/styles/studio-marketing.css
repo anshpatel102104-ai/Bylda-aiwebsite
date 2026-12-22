@@ -865,12 +865,11 @@ details p {
 footer {
   background: var(--ink);
   color: var(--paper);
-  --accent: #ee98a7;
-  padding: 76px 0 25px;
+  padding: clamp(46px, 5vw, 72px) 0 25px;
 }
 .footer-links {
   display: grid;
-  grid-template-columns: 1.55fr repeat(4, 1fr);
+  grid-template-columns: minmax(0, 1.55fr) repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 footer nav {
@@ -890,8 +889,19 @@ footer strong {
 }
 footer .brand,
 footer .brand:hover {
+  width: min(100%, 216px);
   color: var(--paper);
   margin-bottom: 16px;
+}
+footer .brand .ed-sign {
+  width: 100%;
+  height: auto;
+}
+footer .ed-sign-mark {
+  stroke: #e6d9d3;
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+  paint-order: stroke;
 }
 .copyright {
   margin-top: 42px;
@@ -1296,7 +1306,7 @@ html[data-modal] {
     padding-inline: 14px;
   }
   .footer-links {
-    grid-template-columns: 1.3fr repeat(4, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
 }
