@@ -60,7 +60,7 @@ export function FocusCard({ type = 1, cols = 1, draw = 1, press = 0, quiet = 0, 
               <defs>
                 <clipPath id={clip}><rect x="-2" y="-4" width="154" height="30" style={{ transform: `scaleX(${clamp(draw)})`, transformOrigin: '0 0' }} /></clipPath>
               </defs>
-              <path d="M0 19 L28 15 L58 16 L86 14 L112 11 L150 2" fill="none" stroke="#d9d6d0" strokeWidth="1.3" clipPath={`url(#${clip})`} />
+              <path d="M0 19 L28 15 L58 16 L86 14 L112 11 L150 2" fill="none" stroke="var(--focus-spark, #d9d6d0)" strokeWidth="1.3" clipPath={`url(#${clip})`} />
             </svg>
           </div>
         </div>

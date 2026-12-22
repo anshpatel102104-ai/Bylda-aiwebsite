@@ -1,63 +1,141 @@
-import { Showreel } from './components/Showreel/Showreel'
-import { ProductPage } from './components/product/ProductPage'
-import { Capabilities } from './components/site/Capabilities'
-import { FinalCta, Footer } from './components/site/Closing'
-import { Faq } from './components/site/Faq'
-import { Hero } from './components/site/Hero'
-import { LoopCards } from './components/site/LoopCards'
-import { Manifesto } from './components/site/Manifesto'
-import { Nav } from './components/site/Nav'
-import { PearlBackdrop } from './components/site/PearlBackdrop'
-import { Proof } from './components/site/Proof'
-import { HelpButton, RequestAccess, Toast } from './components/site/RequestAccess'
-import { RoleCards } from './components/site/RoleCards'
-import { Statement } from './components/site/Statement'
-import { findPage } from './data/product-pages'
-import './styles/site.css'
-import './styles/product.css'
-
-/** The product page for /product/<slug>, or undefined for the homepage. */
-export function pageFor(path: string) {
-  const m = /^\/product\/([a-z0-9-]+)\/?$/.exec(path)
-  return m ? findPage(m[1]) : undefined
+import { useEffect } from "react";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { Navigation, Footer, CTA } from "./Chrome";
+import { Hero, SalesScripts, Coaching, Roles, FAQ, Closing, Evidence, Reading } from "./Tour";
+import { ShowreelSection } from "./components/Showreel/Showreel";
+import { catalog, href, areas, featured, legacy, type Area } from "./catalog";
+import { RequestAccess, Toast } from "./components/site/RequestAccess";
+import { openAccess } from "./lib/site-store";
+import "./styles/studio-marketing.css";
+function Directory() {
+  return (
+    <section className="paper directory">
+      <div className="wrap">
+        <h1>Sales coaching tools</h1>
+        {featured.map((k) => (
+          <a key={k} href={href(k)}>
+            <h2>{catalog[k][1]}</h2>
+            <span>{catalog[k][2]}</span>
+            <ArrowUpRight />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
 }
-
-function Home() {
+function Product({ area }: { area: Area }) {
+  const [, label, title, lead, ...steps] = catalog[area];
   return (
     <>
-      <Hero />
-      <section id="showreel" className="showreel-section" aria-labelledby="showreel-title">
+      <section className="detail paper" data-enter="">
         <div className="wrap">
-          <h2 id="showreel-title" className="display-hero showreel-h">See what your team does when you are not on the call.</h2>
-          <Showreel />
+          <nav className="feature-path" aria-label="Breadcrumb">
+            <a href="/product/">Product</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{label}</span>
+          </nav>
+          <div className="detail-lead">
+            <h1>{title}</h1>
+            <div>
+              <p className="lede">{lead}</p>
+              <CTA />
+            </div>
+          </div>
+          <div className="instructions">
+            {steps.map((step) => (
+              <p key={step}>{step}</p>
+            ))}
+          </div>
+          <a href="/#coaching-example" className="more">
+            See the coaching example <ArrowRight />
+          </a>
         </div>
       </section>
-      <Proof />
-      <LoopCards />
-      <RoleCards />
-      <Statement />
-      <Manifesto />
-      <Capabilities />
-      <Faq />
-      <FinalCta />
     </>
-  )
+  );
 }
-
-export function App({ path = '/' }: { path?: string }) {
-  const page = pageFor(path)
+export const routes = [
+  "/",
+  "/product",
+  "/how-it-works",
+  "/faq",
+  "/waitlist",
+  ...areas.map((k) => href(k).slice(0, -1)),
+  ...Object.keys(legacy),
+];
+export function App({
+  path = "/",
+  article = "",
+}: {
+  path?: string;
+  article?: string;
+}) {
+  const area = areas.find((k) => href(k) === path + "/") || legacy[path];
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "/moments/moments.js";
+    script.type = "module";
+    document.head.append(script);
+    if (path === "/waitlist") openAccess("", "waitlist");
+    return () => script.remove();
+  }, [path]);
   return (
     <>
-      <PearlBackdrop />
-      <a className="skip" href="#main">Skip to content</a>
-      <Nav current={page?.slug} />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Navigation />
       <main id="main">
-        {page ? <ProductPage page={page} /> : <Home />}
+        {path === "/" ? (
+          <>
+            <Hero />
+            <ShowreelSection />
+            <Coaching />
+            <SalesScripts />
+            <Roles />
+            <Evidence />
+            <Reading />
+            <FAQ />
+          </>
+        ) : area ? (
+          <Product area={area} />
+        ) : path === "/faq" ? (
+          <FAQ standalone />
+        ) : path === "/product" ? (
+          <Directory />
+        ) : path === "/how-it-works" ? (
+          <>
+            <div className="wrap guide">
+              <h1>How Bylda works</h1>
+            </div>
+            <ShowreelSection />
+            <Coaching />
+            <SalesScripts />
+            <Roles />
+          </>
+        ) : path === "/waitlist" ? (
+          <div className="wrap guide">
+            <h1>Request access</h1>
+            <p className="lede">Tell us about your sales team.</p>
+            <CTA />
+          </div>
+        ) : article ? (
+          <article
+            id="article"
+            className="story"
+            dangerouslySetInnerHTML={{ __html: article }}
+          />
+        ) : (
+          <div className="wrap guide">
+            <h1>Page not found</h1>
+            <a href="/">Return home</a>
+          </div>
+        )}
+        {!["/privacy", "/terms", "/sitemap"].includes(path) && <Closing />}
       </main>
       <Footer />
       <RequestAccess />
       <Toast />
-      <HelpButton />
     </>
-  )
+  );
 }
