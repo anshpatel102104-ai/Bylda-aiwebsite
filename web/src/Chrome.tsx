@@ -19,7 +19,7 @@ import { setPauseAnimations, usePauseAnimations, useReducedMotion } from "./lib/
 export function CTA({ source = "site" }: { source?: string }) {
   return (
     <button className="btn btn-ink" onClick={() => openAccess("", source)}>
-      Request access <ArrowUpRight weight="bold" />
+      {source === "nav" ? "Get access" : "Get Bylda for my team"}
     </button>
   );
 }
@@ -145,7 +145,7 @@ export function Footer() {
       <div className="wrap footer-links">
         <div>
           <Brand />
-          <p>Sales coaching from recorded calls</p>
+          <p>Sales call analysis and coaching</p>
           <a href="mailto:hello@usebylda.com">hello@usebylda.com</a>
         </div>
         {footLinks.map(([name, links]) => (

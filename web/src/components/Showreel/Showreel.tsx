@@ -36,7 +36,7 @@ export function ShowreelSection() {
   return (
     <section className="studio-showreel paper" id="showreel" aria-labelledby="showreel-title">
       <div className="wrap">
-        <h2 id="showreel-title">See what your team does when you are not on the call.</h2>
+        <h2 id="showreel-title">What would you coach?</h2>
         <Showreel />
       </div>
     </section>

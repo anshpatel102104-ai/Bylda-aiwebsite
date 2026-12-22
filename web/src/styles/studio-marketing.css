@@ -126,8 +126,8 @@ em {
 h1,
 h2,
 h3 {
-  font: 625 clamp(34px, 3.6vw, 58px)/1.09 var(--font-display);
-  letter-spacing: -0.047em;
+  font: 625 clamp(30px, 2.95vw, 46px)/1.12 var(--font-display);
+  letter-spacing: -0.038em;
   text-wrap: balance;
 }
 h1 {
@@ -357,17 +357,22 @@ summary,
   padding-block: clamp(28px, 4.6vw, 68px);
 }
 .intro {
-  max-width: 480px;
+  width: 100%;
+  container-type: inline-size;
+  max-width: 550px;
 }
 .intro h1 {
-  font-size: clamp(35px, 4.05vw, 60px);
+  font-size: clamp(23px, 8.45cqi, 48px);
   line-height: 1.1;
   font-weight: 670;
-  letter-spacing: -0.048em;
+  letter-spacing: -0.039em;
   margin-block: 0 14px;
 }
+.intro h1 em {
+  display: block;
+}
 .intro .lede {
-  max-width: 37ch;
+  max-width: 44ch;
   font-size: clamp(16px, 1.37vw, 19px);
 }
 .opening[data-enter] .intro {
@@ -386,8 +391,8 @@ summary,
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 6px 8px;
-  max-width: 480px;
-  margin: 20px 0 0;
+  max-width: 510px;
+  margin: 22px 0 0;
   text-align: left;
 }
 .email-form input {
@@ -561,12 +566,27 @@ summary,
 .sales-scripts .lede {
   max-width: 49ch;
 }
-.script-follow-up {
-  max-width: 46ch;
-  margin-top: 17px;
-  color: var(--muted);
+.script-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 24px;
+}
+.script-options button {
+  min-height: 44px;
+  border-bottom: 2px solid var(--line);
+  padding: 0 clamp(10px, 1.5vw, 22px);
+  font-weight: 500;
+}
+.script-options button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.script-lines {
+  animation: enter .28s var(--ease);
 }
 .script-example {
+  min-height: 390px;
   margin: 0;
   padding: clamp(18px, 3vw, 36px);
   background: var(--washed);
@@ -598,6 +618,9 @@ summary,
 .script-response {
   border-inline-start: 2px solid var(--accent);
   padding-inline-start: 14px;
+}
+.script-response strong {
+  color: var(--accent);
 }
 .script-response blockquote {
   margin: 0;
@@ -809,7 +832,7 @@ summary,
 .faq h2,
 .faq h1 {
   margin: 22px 0;
-  font-size: clamp(32px, 3.3vw, 56px);
+  font-size: clamp(30px, 2.95vw, 46px);
 }
 details {
   border-top: 1px solid var(--line);
@@ -849,7 +872,7 @@ details p {
   background: var(--washed);
 }
 .close .mo-lt__type {
-  font-size: clamp(42px, 6.4vw, 112px);
+  font-size: clamp(32px, 5.1vw, 82px);
   max-width: 16ch;
   line-height: 1.06;
   margin: auto;
@@ -863,9 +886,9 @@ details p {
   min-height: 52px;
 }
 footer {
-  background: var(--ink);
-  color: var(--paper);
-  padding: clamp(46px, 5vw, 72px) 0 25px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: clamp(40px, 4vw, 64px) 0 20px;
 }
 .footer-links {
   display: grid;
@@ -879,7 +902,7 @@ footer nav {
 footer a,
 footer p,
 .copyright {
-  color: #cccac0;
+  color: var(--muted);
   font-size: 14px;
   padding-block: 6px;
 }
@@ -887,24 +910,19 @@ footer strong {
   font-size: 15px;
   margin-bottom: 14px;
 }
-footer .brand,
-footer .brand:hover {
+footer .brand {
   width: min(100%, 216px);
-  color: var(--paper);
+  color: var(--ink);
   margin-bottom: 16px;
 }
 footer .brand .ed-sign {
   width: 100%;
   height: auto;
 }
-footer .ed-sign-mark {
-  stroke: #e6d9d3;
-  stroke-width: 1.15;
-  stroke-linejoin: round;
-  paint-order: stroke;
-}
 .copyright {
-  margin-top: 42px;
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
   flex-wrap: wrap;
   gap: 8px 24px;
 }
@@ -923,7 +941,7 @@ footer .ed-sign-mark {
 }
 .footer-controls button:hover,
 .footer-controls a:hover {
-  color: var(--paper);
+  color: var(--accent);
   text-decoration: underline;
 }
 .copyright a {
@@ -1420,7 +1438,6 @@ html[data-modal] {
     text-align: center;
   }
   .intro h1 {
-    font-size: clamp(28px, 7.9vw, 44px);
     margin-bottom: 10px;
   }
   .intro .lede {
@@ -1432,6 +1449,9 @@ html[data-modal] {
   .lede {
     font-size: 17px;
     line-height: 1.45;
+  }
+  .email-form {
+    max-width: 420px;
   }
   .email-form input {
     height: 46px;
@@ -1447,6 +1467,55 @@ html[data-modal] {
     font-size: 16px;
   }
 
+  .studio-showreel h2,
+  .coaching h2,
+  .team-outcomes h2,
+  .evidence-layout h2,
+  .sales-scripts h2,
+  .home-reading h2,
+  .faq h2,
+  .faq h1,
+  .story .section-head h2 {
+    max-width: 20ch;
+    margin-inline: auto;
+    text-align: center;
+    font-size: clamp(25px, 6.8vw, 36px);
+    line-height: 1.15;
+  }
+  .faq > .wrap > div:first-child,
+  .guide,
+  .directory h1,
+  .detail-lead,
+  .story .page-hero,
+  .sales-scripts-layout > div,
+  .evidence-layout > div {
+    text-align: center;
+  }
+  .detail-lead .lede,
+  .guide .lede,
+  .sales-scripts .lede,
+  .evidence-layout .lede,
+  .story .page-hero :is(h1, .lede) {
+    margin-inline: auto;
+    text-wrap: pretty;
+  }
+  .script-options,
+  .feature-path {
+    justify-content: center;
+  }
+  .script-options {
+    margin-top: 14px;
+  }
+  .script-example {
+    min-height: 0;
+  }
+  .faq > .wrap > div:first-child :is(h1, h2) {
+    margin-block: 0 5px;
+  }
+  .close .mo-lt__type {
+    font-size: clamp(29px, 7.8vw, 42px);
+    line-height: 1.12;
+  }
   .label,
   .story .kicker {
     font-size: 11px;
@@ -1462,9 +1531,13 @@ html[data-modal] {
   .faq > .wrap {
     gap: 22px;
   }
-  .faq h1,
-  .faq h2 {
-    margin: 15px 0;
+  .footer-links > div {
+    text-align: center;
+    margin-bottom: 0;
+  }
+  footer .brand {
+    margin: 0 auto 10px;
+    width: min(56vw, 196px);
   }
   .footer-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1472,6 +1545,11 @@ html[data-modal] {
   }
   footer {
     padding-top: 46px;
+  }
+  footer a[href^="mailto:"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   footer nav a {
     display: flex;
@@ -1517,9 +1595,6 @@ html[data-modal] {
   }
 }
 @media (max-width: 380px) {
-  .intro .btn svg {
-    display: none;
-  }
   .bar .brand svg {
     height: 23px;
   }
@@ -1667,13 +1742,34 @@ html[data-modal] {
     margin: 13px auto 0;
     gap: 4px 6px;
   }
+  .behavior-metrics dt {
+    font-size: clamp(12px, 3.65cqi, 14px);
+  }
+  .imprint-summary h2 {
+    font-size: 17px;
+  }
   .email-form input::placeholder {
-    font-size: 14px;
+    font-size: 15px;
+  }
+  .email-form .btn {
+    font-size: 15px;
+  }
+}
+@media (max-width: 440px), (min-width: 741px) and (max-width: 900px) {
+  .email-form {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+}
+@media (max-width: 440px) {
+  .email-form label,
+  .email-form input {
+    text-align: center;
   }
 }
 @media (max-width: 380px) {
-  .email-form input::placeholder {
-    color: transparent;
+  .script-options button {
+    padding-inline: 8px;
   }
 }
 

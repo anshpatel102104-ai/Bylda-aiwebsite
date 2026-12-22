@@ -99,13 +99,13 @@ for (const path of [...routes, ...articles.keys()]) {
       r.title ||
       (names[path]
         ? names[path] + " | Bylda"
-        : "Bylda | Behavioral sales intelligence for sales managers"),
+        : "Bylda | Sales call analysis and coaching"),
   );
   const description = esc(
     a?.description ||
       r.description ||
       (path === "/" || path === "/how-it-works"
-        ? "Get sales scripts tailored to your ideal customer profile and recorded calls. Coach reps on what to say and track whether more calls end with clear next steps."
+        ? "Bylda analyzes sales calls, spots missed opportunities, coaches each rep and refines your sales scripts to help convert more leads."
         : "Find the sales calls worth reviewing, coach one behavior and check what your reps do on later calls."),
   );
   let html = page

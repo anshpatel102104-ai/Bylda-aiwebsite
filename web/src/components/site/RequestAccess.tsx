@@ -124,8 +124,8 @@ export function RequestAccess() {
       <div className="modal-scrim" onClick={closeAccess} />
       <div ref={dialog} className="modal-card" role="dialog" aria-modal="true" aria-labelledby="ra-title">
         <button type="button" className="icon-btn modal-close" aria-label="Close" onClick={closeAccess}><X size={18} /></button>
-        <h2 id="ra-title" className="modal-title">{CTA}</h2>
-        <p className="modal-lede">{preview?'Preview only. You can try the form without sending any information.':'Tell us about your sales team and we’ll be in touch.'}</p>
+        <h2 id="ra-title" className="modal-title">Request team access</h2>
+        <p className="modal-lede">{preview?'Preview only. You can try the form without sending any information.':'Tell us about your team. We’ll be in touch to discuss your calls and coaching goals.'}</p>
         {access.open && (
           <form className="form" onSubmit={submit} noValidate={false}>
             <label className="field">

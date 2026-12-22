@@ -11,7 +11,7 @@ function Directory() {
   return (
     <section className="paper directory">
       <div className="wrap">
-        <h1>Improve how your team sells.</h1>
+        <h1>Sales coaching tools</h1>
         {featured.map((k) => (
           <a key={k} href={href(k)}>
             <h2>{catalog[k][1]}</h2>
@@ -90,8 +90,8 @@ export function App({
           <>
             <Hero />
             <ShowreelSection />
-            <SalesScripts />
             <Coaching />
+            <SalesScripts />
             <Roles />
             <Evidence />
             <Reading />
@@ -109,8 +109,8 @@ export function App({
               <h1>How Bylda works</h1>
             </div>
             <ShowreelSection />
-            <SalesScripts />
             <Coaching />
+            <SalesScripts />
             <Roles />
           </>
         ) : path === "/waitlist" ? (

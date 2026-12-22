@@ -11,25 +11,25 @@ export const sampleBehaviors = [
   {
     id: "clarification",
     key: "clarification",
-    label: "Clarifies before answering",
+    label: "Did reps clarify the objection?",
     dailyCompleted: [11, 14],
   },
   {
     id: "understanding",
     key: "listening",
-    label: "Checks understanding",
+    label: "Did reps check for understanding?",
     dailyCompleted: [19, 22],
   },
   {
     id: "discovery",
     key: "discovery",
-    label: "Asks about needs",
+    label: "Did reps uncover the buyer’s needs?",
     dailyCompleted: [29, 32],
   },
   {
     id: "next-step",
     key: "next-step",
-    label: "Confirms next step",
+    label: "Did reps confirm the next step?",
     dailyCompleted: [31, 33],
   },
 ] as const;

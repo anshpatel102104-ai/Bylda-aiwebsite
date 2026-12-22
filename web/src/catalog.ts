@@ -140,11 +140,11 @@ export const legacy: Record<string, Area> = {
 export const questions = [
   [
     "What does Bylda do?",
-    "Bylda uses your ideal customer profile and recorded calls to write sales scripts, help reps practice specific behaviors, and track what they do on later calls.",
+    "Bylda analyzes recorded sales calls to spot patterns in how reps handle objections, uncover needs and agree on next steps. It coaches each rep, refines your scripts for your ideal customers and tracks what changes on later calls.",
   ],
   [
     "How do I bring in calls?",
-    "Start with recorded conversations from the tools your team already uses. Get in touch and we’ll work through how to bring those calls into your coaching workflow.",
+    "Connect a supported dialer or meeting recorder, or upload audio files from your team’s calls.",
   ],
   [
     "What counts as a missed chance?",
@@ -160,7 +160,7 @@ export const questions = [
   ],
   [
     "How do I know if coaching worked?",
-    "Compare how often a rep used the behavior before and after the focus began. Check the number of chances in each period. Use those calls to decide whether to keep practicing the skill or move on to the next one.",
+    "Compare how often a rep used the skill before and after coaching. Review the calls behind each result to decide whether to keep practicing or move on.",
   ],
   [
     "How much does Bylda cost?",
