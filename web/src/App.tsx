@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Navigation, Footer, CTA } from "./Chrome";
-import { Hero, SalesScripts, Coaching, Roles, FAQ, Closing } from "./Tour";
+import { Hero, SalesScripts, Coaching, Roles, FAQ, Closing, Evidence, Reading } from "./Tour";
+import { CallStory } from "./components/site/CallStory";
 import { catalog, href, areas, featured, legacy, type Area } from "./catalog";
 import { RequestAccess, Toast } from "./components/site/RequestAccess";
 import { openAccess } from "./lib/site-store";
@@ -45,7 +46,7 @@ function Product({ area }: { area: Area }) {
               <p key={step}>{step}</p>
             ))}
           </div>
-          <a href="/#showreel" className="more">
+          <a href="/#coaching-example" className="more">
             See the coaching example <ArrowRight />
           </a>
         </div>
@@ -88,9 +89,12 @@ export function App({
         {path === "/" ? (
           <>
             <Hero />
+            <CallStory />
             <SalesScripts />
             <Coaching />
             <Roles />
+            <Evidence />
+            <Reading />
             <FAQ />
           </>
         ) : area ? (
@@ -104,6 +108,7 @@ export function App({
             <div className="wrap guide">
               <h1>How Bylda works</h1>
             </div>
+            <CallStory />
             <SalesScripts />
             <Coaching />
             <Roles />

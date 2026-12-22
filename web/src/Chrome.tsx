@@ -15,6 +15,7 @@ import {
   solutions,
 } from "./catalog";
 import { openAccess } from "./lib/site-store";
+import { setPauseAnimations, usePauseAnimations, useReducedMotion } from "./lib/prefs";
 export function CTA({ source = "site" }: { source?: string }) {
   return (
     <button className="btn btn-ink" onClick={() => openAccess("", source)}>
@@ -107,7 +108,7 @@ export function Navigation() {
               )}
             </div>
           ))}
-          <a href="/#sales-scripts" onClick={close}>
+          <a href="/#showreel" onClick={close}>
             How it works
           </a>
           <a className="mobile-sign" href="https://app.usebylda.com/">
@@ -134,6 +135,11 @@ export function Navigation() {
   );
 }
 export function Footer() {
+  const paused = usePauseAnimations();
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-paused", paused);
+  }, [paused]);
   return (
     <footer>
       <div className="wrap footer-links">
@@ -154,7 +160,15 @@ export function Footer() {
         ))}
       </div>
       <div className="wrap copyright">
-        © {new Date().getFullYear()} Bylda <a href="#main">Back to top ↑</a>
+        <span>© {new Date().getFullYear()} Bylda</span>
+        <div className="footer-controls">
+          {!reduced && (
+            <button type="button" onClick={() => setPauseAnimations(!paused)}>
+              {paused ? "Resume animations" : "Pause animations"}
+            </button>
+          )}
+          <a href="#main">Back to top ↑</a>
+        </div>
       </div>
     </footer>
   );

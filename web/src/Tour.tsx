@@ -3,9 +3,13 @@ import {
   ArrowLeft,
   ArrowRight,
   Plus,
+  PhoneCall,
+  Microphone,
+  FileAudio,
+  Database,
 } from "@phosphor-icons/react/dist/ssr";
 import { Imprint } from "./brand/Edition";
-import { questions } from "./catalog";
+import { href, questions } from "./catalog";
 import { CTA } from "./Chrome";
 import { openAccess } from "./lib/site-store";
 
@@ -19,7 +23,7 @@ import type { SampleBehavior } from "./sample-workspace";
 
 export function Hero() {
   return (
-    <section className="opening">
+    <section className="opening" data-enter="">
       <div className="wrap hero-grid">
         <div className="intro">
           <h1>
@@ -189,7 +193,7 @@ export function Coaching() {
   const change = ((rates[1] - rates[0]) * 100).toFixed(1);
 
   return (
-    <section className="coaching paper" id="showreel" aria-labelledby="coaching-title">
+    <section className="coaching paper" id="coaching-example" aria-labelledby="coaching-title">
       <div className="wrap">
         <h2 id="coaching-title">Coach one thing. See if it sticks.</h2>
         <div className="coaching-layout">
@@ -230,17 +234,79 @@ export function Roles() {
   return (
     <section className="team-outcomes paper">
       <div className="wrap">
-        <h2>Better one-on-ones. Better next calls.</h2>
+        <h2>Bring a clear next move to every one-on-one.</h2>
         <div className="team-outcome-grid">
           <article id="for-managers">
-            <h3>For sales managers</h3>
-            <p>Spend less time hunting through recordings. Walk into each one-on-one with an example, a specific skill to work on, and a way to check progress.</p>
+            <h3>Know what to coach this week.</h3>
+            <p>Spend less time hunting through recordings. Walk into each one-on-one with a moment you can replay and a skill you can both look for on the next calls.</p>
+            <div className="role-evidence">
+              <span>Example manager brief</span>
+              <p>In three of six discovery calls, the rep started the demo before asking what the buyer needed to achieve.</p>
+            </div>
+            <a className="more" href="/for-sales-managers/">For sales managers <ArrowUpRight /></a>
           </article>
           <article id="for-reps">
-            <h3>For sales reps</h3>
-            <p>Leave each one-on-one with one thing you can actually try. See how often you use it on later calls before taking on the next skill.</p>
+            <h3>Know what to say on the next call.</h3>
+            <p>Leave your one-on-one with a question to try. Check your own calls to see how often you used it.</p>
+            <div className="role-evidence">
+              <span>Example rep focus</span>
+              <p>“What would this need to solve in the first month for you to call it a win?”</p>
+            </div>
+            <a className="more" href="/for-sales-reps/">For sales reps <ArrowUpRight /></a>
           </article>
         </div>
+      </div>
+    </section>
+  );
+}
+
+const sources = [
+  { label: "Dialer recordings", icon: PhoneCall },
+  { label: "Meeting recordings", icon: Microphone },
+  { label: "CRM context", icon: Database },
+  { label: "Audio uploads", icon: FileAudio },
+];
+
+export function Evidence() {
+  return (
+    <section className="evidence-band paper">
+      <div className="wrap evidence-layout">
+        <div>
+          <h2>Start with the calls you already record.</h2>
+          <p className="lede">
+            Bring in calls from your team’s existing workflow. Review the buyer’s
+            actual words and the sample behind a pattern before you decide what
+            to coach.
+          </p>
+          <a href="/integrations/" className="more">See integrations <ArrowUpRight /></a>
+        </div>
+        <ul className="evidence-sources" aria-label="Sales call sources">
+          {sources.map(({ label, icon: Icon }) => (
+            <li key={label}><Icon size={24} aria-hidden="true" />{label}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const reading = [
+  ["How to identify a deal at risk", "/blog/how-to-identify-a-deal-at-risk/"],
+  ["How to automate sales follow-ups", "/blog/how-to-automate-follow-ups/"],
+  ["The difference between CRM data and sales behavior", "/blog/crm-data-vs-sales-behavior/"],
+] as const;
+
+export function Reading() {
+  return (
+    <section className="home-reading paper">
+      <div className="wrap">
+        <h2>Read more about sales coaching.</h2>
+        <div className="home-reading-list">
+          {reading.map(([label, path]) => (
+            <a href={path} key={path}><span>{label}</span><ArrowUpRight /></a>
+          ))}
+        </div>
+        <a href={href("report")} className="more">How to measure coaching progress <ArrowUpRight /></a>
       </div>
     </section>
   );
