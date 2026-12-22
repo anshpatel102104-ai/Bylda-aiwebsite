@@ -104,7 +104,9 @@ for (const path of [...routes, ...articles.keys()]) {
   const description = esc(
     a?.description ||
       r.description ||
-      "Find the sales calls worth reviewing, coach one behavior and check what your reps do on later calls.",
+      (path === "/" || path === "/how-it-works"
+        ? "Get sales scripts tailored to your ideal customer profile and recorded calls. Coach reps on what to say and track whether more calls end with clear next steps."
+        : "Find the sales calls worth reviewing, coach one behavior and check what your reps do on later calls."),
   );
   let html = page
     .replace(

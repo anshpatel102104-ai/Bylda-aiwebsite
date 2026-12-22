@@ -26,8 +26,8 @@ export function Hero() {
             Build better <em>sales habits.</em>
           </h1>
           <p className="lede">
-            Find where reps need help, give them one thing to practice,
-            and see whether they use it on later calls.
+            Bylda writes sales scripts from your ideal customer profile and
+            recorded calls, then helps your team put them into practice.
           </p>
           <form
             className="email-form"
@@ -128,6 +128,42 @@ function BehaviorExample({
   );
 }
 
+export function SalesScripts() {
+  return (
+    <section className="sales-scripts paper" id="sales-scripts" aria-labelledby="sales-scripts-title">
+      <div className="wrap sales-scripts-layout">
+        <div>
+          <h2 id="sales-scripts-title">Turn more calls into next steps.</h2>
+          <p className="lede">
+            We analyze your calls for the objections, questions, and buying
+            signals that come up with your ideal customers. Then we write
+            discovery questions, objection responses, and next-step prompts
+            your reps can use on their next call.
+          </p>
+          <p className="script-follow-up">
+            Coach the new talk track, then see how often reps secure a clear
+            next step on later calls.
+          </p>
+        </div>
+        <figure className="script-example">
+          <figcaption>Example script for a multi-location operations team</figcaption>
+          <p className="script-cue">
+            <strong>Buyer concern</strong>
+            “How disruptive would this be to roll out across our offices?”
+          </p>
+          <div className="script-response">
+            <strong>What the rep can say</strong>
+            <blockquote>
+              “Which office would be hardest to roll out first? Let’s pick one
+              location for a pilot and agree on what it needs to prove.”
+            </blockquote>
+          </div>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 const coachingSteps = [
   {
     title: "Find a pattern worth coaching",
@@ -135,7 +171,7 @@ const coachingSteps = [
   },
   {
     title: "Give the rep one thing to try",
-    detail: "Have them ask “Which part concerns you most?” before they explain the plan.",
+    detail: "Practice one question from the script, such as “Which part concerns you most?” before explaining the plan.",
   },
   {
     title: "Check the next calls",

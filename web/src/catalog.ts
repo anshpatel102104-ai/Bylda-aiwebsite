@@ -82,12 +82,12 @@ export const catalog = {
   ],
   knowledge: [
     "knowledge",
-    "Sales coaching playbooks",
-    "Build a playbook from real calls.",
-    "Use strong examples from your team to help more reps practice the behaviors you want to see.",
-    "Find questions that draw out the buyer’s needs.",
-    "Give reps an example they can adapt.",
-    "Keep refining guidance as new calls come in.",
+    "Tailored sales scripts",
+    "Get sales scripts built for your ideal buyers.",
+    "Bylda uses your ideal customer profile and recorded calls to write scripts your reps can use in discovery, when they hear an objection, and when they ask for the next step.",
+    "Tailor discovery questions to the buyers your team calls.",
+    "Prepare responses to objections your reps actually hear.",
+    "Practice the new talk track and track next steps on later calls.",
   ],
   monitors: [
     "monitors",
@@ -119,7 +119,7 @@ export const catalog = {
 } as const;
 export type Area = keyof typeof catalog;
 export const areas = Object.keys(catalog) as Area[];
-export const featured = ["intelligence", "development", "report"] as const;
+export const featured = ["intelligence", "knowledge", "development", "report"] as const;
 export const href = (key: Area) => "/product/" + catalog[key][0] + "/";
 export const legacy: Record<string, Area> = {
   "/product/coach-queue": "home",
@@ -140,7 +140,7 @@ export const legacy: Record<string, Area> = {
 export const questions = [
   [
     "What does Bylda do?",
-    "Bylda helps sales managers coach from recorded calls. It counts specific behaviors, shows the conversations behind them and tracks what reps do after coaching.",
+    "Bylda uses your ideal customer profile and recorded calls to write sales scripts, help reps practice specific behaviors, and track what they do on later calls.",
   ],
   [
     "How do I bring in calls?",

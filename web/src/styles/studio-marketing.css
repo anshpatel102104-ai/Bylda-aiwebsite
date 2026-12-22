@@ -532,11 +532,62 @@ summary,
   max-width: 22ch;
   margin: 0 0 clamp(26px, 4vw, 52px);
 }
-.coaching-layout {
+.coaching-layout,
+.sales-scripts-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: clamp(28px, 6vw, 90px);
   align-items: center;
+}
+.sales-scripts h2 {
+  max-width: 18ch;
+  margin-bottom: 18px;
+}
+.sales-scripts .lede {
+  max-width: 49ch;
+}
+.script-follow-up {
+  max-width: 46ch;
+  margin-top: 17px;
+  color: var(--muted);
+}
+.script-example {
+  margin: 0;
+  padding: clamp(18px, 3vw, 36px);
+  background: var(--washed);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.script-example figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.script-cue,
+.script-response {
+  display: grid;
+  gap: 6px;
+  margin-top: 17px;
+}
+.script-example strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.script-cue {
+  color: var(--muted);
+}
+.script-cue strong {
+  color: var(--ink);
+}
+.script-response {
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 14px;
+}
+.script-response blockquote {
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 23px);
+  line-height: 1.42;
 }
 .coaching-steps {
   margin: 0;
@@ -638,6 +689,7 @@ summary,
 }
 @media (max-width: 740px) {
   .coaching-layout,
+  .sales-scripts-layout,
   .team-outcome-grid {
     grid-template-columns: minmax(0, 1fr);
   }

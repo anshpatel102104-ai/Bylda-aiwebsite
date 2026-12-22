@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Navigation, Footer, CTA } from "./Chrome";
-import { Hero, Coaching, Roles, FAQ, Closing } from "./Tour";
+import { Hero, SalesScripts, Coaching, Roles, FAQ, Closing } from "./Tour";
 import { catalog, href, areas, featured, legacy, type Area } from "./catalog";
 import { RequestAccess, Toast } from "./components/site/RequestAccess";
 import { openAccess } from "./lib/site-store";
@@ -88,6 +88,7 @@ export function App({
         {path === "/" ? (
           <>
             <Hero />
+            <SalesScripts />
             <Coaching />
             <Roles />
             <FAQ />
@@ -103,6 +104,7 @@ export function App({
             <div className="wrap guide">
               <h1>How Bylda works</h1>
             </div>
+            <SalesScripts />
             <Coaching />
             <Roles />
           </>

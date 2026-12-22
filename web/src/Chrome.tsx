@@ -107,7 +107,7 @@ export function Navigation() {
               )}
             </div>
           ))}
-          <a href="/#showreel" onClick={close}>
+          <a href="/#sales-scripts" onClick={close}>
             How it works
           </a>
           <a className="mobile-sign" href="https://app.usebylda.com/">
