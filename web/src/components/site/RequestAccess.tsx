@@ -3,6 +3,8 @@ import { CheckCircle, Question, X } from '@phosphor-icons/react/dist/ssr'
 import { CONTACT_EMAIL, CTA, INDUSTRIES, TURNSTILE_SITEKEY } from '../../data/site'
 import { closeAccess, showToast, useSite } from '../../lib/site-store'
 
+const preview = import.meta.env.VITE_LIVE_WAITLIST !== 'true'
+
 declare global {
   interface Window {
     turnstile?: {
@@ -47,7 +49,7 @@ export function RequestAccess() {
     const prev = document.activeElement as HTMLElement | null
     dialog.current?.querySelector<HTMLInputElement>('input[name="email"]')?.focus()
     let cancelled = false
-    loadTurnstile().then(() => {
+    if (!preview) loadTurnstile().then(() => {
       if (cancelled || !widget.current || !window.turnstile || widgetId.current) return
       widgetId.current = window.turnstile.render(widget.current, {
         sitekey: TURNSTILE_SITEKEY,
@@ -81,6 +83,11 @@ export function RequestAccess() {
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError('')
+    if (preview) {
+      closeAccess()
+      showToast('Preview complete. No information was sent.')
+      return
+    }
     const form = new FormData(e.currentTarget)
     const body: Record<string, string> = Object.fromEntries([...form.entries()].map(([k, v]) => [k, String(v)]))
     const params = new URLSearchParams(window.location.search)
@@ -118,7 +125,7 @@ export function RequestAccess() {
       <div ref={dialog} className="modal-card" role="dialog" aria-modal="true" aria-labelledby="ra-title">
         <button type="button" className="icon-btn modal-close" aria-label="Close" onClick={closeAccess}><X size={18} /></button>
         <h2 id="ra-title" className="modal-title">{CTA}</h2>
-        <p className="modal-lede">Tell us where you sell. We will email you when a place opens for your team.</p>
+        <p className="modal-lede">{preview?'Preview only. You can try the form without sending any information.':'Tell us about your sales team and we’ll be in touch.'}</p>
         {access.open && (
           <form className="form" onSubmit={submit} noValidate={false}>
             <label className="field">
@@ -141,10 +148,10 @@ export function RequestAccess() {
               <input name="crm" type="text" maxLength={60} />
             </label>
             {/* Honeypot: off-screen, only an autofilling bot fills it. */}
-            <label className="hp" aria-hidden="true">Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
+            <label className="hp" hidden aria-hidden="true">Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
             <div ref={widget} className="turnstile" />
             {error && <p className="form-error" role="alert">{error}</p>}
-            <button type="submit" className="btn btn-ink btn-block" disabled={busy}>{busy ? 'Sending' : CTA}</button>
+            <button type="submit" className="btn btn-ink btn-block" disabled={busy}>{busy ? 'Sending' : preview ? 'Preview request' : CTA}</button>
             <p className="form-note">Or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
           </form>
         )}
@@ -165,16 +172,7 @@ export function Toast() {
 /** Floating help: a compact popover rather than a new page. */
 export function HelpButton() {
   const [open, setOpen] = useState(false)
-  // On phones the button sits on top of the hero mockup, so it waits until
-  // the visitor has scrolled past the first screen. CSS only hides it there.
-  const [scrolled, setScrolled] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
   useEffect(() => {
     if (!open) return
     const onDown = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
@@ -184,7 +182,7 @@ export function HelpButton() {
     return () => { window.removeEventListener('pointerdown', onDown); window.removeEventListener('keydown', onKey) }
   }, [open])
   return (
-    <div ref={ref} className="help" data-scrolled={scrolled || open || undefined}>
+    <div ref={ref} className="help">
       <div className="help-pop" data-open={open || undefined} role="dialog" aria-label="Help" aria-hidden={!open}>
         <p className="help-title">Questions?</p>
         <a href="/faq" onClick={() => setOpen(false)}>Read the FAQ</a>

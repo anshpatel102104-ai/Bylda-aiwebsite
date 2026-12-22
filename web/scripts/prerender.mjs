@@ -1,66 +1,148 @@
-/**
- * Writes the server-rendered app into dist/index.html and one HTML file per
- * product page (dist/product/<slug>.html, served at /product/<slug> by
- * cleanUrls), and preloads the two fonts the first screen needs, so each page
- * paints before any JavaScript runs.
- */
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
-import { join, dirname } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
-
-const web = join(dirname(fileURLToPath(import.meta.url)), '..')
-const dist = join(web, 'dist')
-const ssr = join(web, 'dist-ssr')
-
-const { render, faqJsonLd, productRoutes } = await import(pathToFileURL(join(ssr, 'entry-server.js')).href)
-
-const assets = await readdir(join(dist, 'assets'))
-const pick = re => assets.find(f => re.test(f))
-const preloads = [pick(/^lexend-latin-wght-normal-.*\.woff2$/), pick(/^inter-latin-wght-normal-.*\.woff2$/)]
-  .filter(Boolean)
-  .map(f => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin>`)
-  .join('\n    ')
-
-const indexPath = join(dist, 'index.html')
-const template = await readFile(indexPath, 'utf8')
-if (!template.includes('<div id="root"></div>')) throw new Error('prerender: empty #root not found in dist/index.html')
-
-const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-
-/** Fill the template: app HTML, font preloads, and page-specific JSON-LD. */
-function page(html, jsonLd) {
-  return template
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
-    .replace('</title>', `</title>\n    ${preloads}`)
-    .replace('</head>', `  <script type="application/ld+json">${jsonLd}</script>\n  </head>`)
+import { align } from "./align.mjs";
+import { JSDOM } from "jsdom";
+import { mkdir, readFile, writeFile, readdir } from "node:fs/promises";
+import { render, routes, questions } from "../dist-ssr/entry-server.js";
+const parent = "..";
+const template = await readFile("dist/index.html", "utf8");
+const page = process.env.VERCEL_ENV === "production"
+  ? template.replace(/\s*<meta name="robots" content="noindex, nofollow"\s*\/?>/, "")
+  : template;
+const esc = (s) =>
+  s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+const articles = new Map();
+for (const folder of ["", "blog/", "integrations/"]) {
+  for (const file of await readdir(parent + "/" + folder)) {
+    if (!file.endsWith(".html") || file === "404.html") continue;
+    const route = ("/" + folder + file.slice(0, -5)).replace(/\/index$/, "");
+    if (routes.includes(route)) continue;
+    const dom = new JSDOM(await readFile(parent + "/" + folder + file, "utf8"));
+    const doc = dom.window.document,
+      main = doc.querySelector("main");
+    if (!main) throw Error(route);
+    main
+      .querySelectorAll(
+        'script,style,.atmo,.fog,.orbit,.card-icon,.window,.arr,.ind,.cta-row,.chain-mark,.ba-mark,.node-glyph,img,svg,[aria-label="Get started"],[aria-label="Subscribe"],[aria-label="Write log example"],[aria-label="Architecture"],.crumbs',
+      )
+      .forEach((x) => x.remove());
+    main.querySelectorAll(".acc-item").forEach((x) => {
+      x.outerHTML =
+        "<details><summary>" +
+        x.querySelector("button").textContent +
+        "</summary>" +
+        x.querySelector(".acc-a").innerHTML +
+        "</details>";
+    });
+    main.querySelectorAll("*").forEach((x) => {
+      for (const a of [...x.attributes])
+        if (
+          a.name === "style" ||
+          a.name.startsWith("on") ||
+          a.name.startsWith("data-")
+        )
+          x.removeAttribute(a.name);
+    });
+    main.querySelectorAll("a[href]").forEach((a) => {
+      a.setAttribute(
+        "href",
+        a
+          .getAttribute("href")
+          .replace(/^https:\/\/(www\.)?usebylda.com\//, "/")
+          .replace(/\.html$/, ""),
+      );
+    });
+    align(route, main);
+    for (const label of main.querySelectorAll(".kicker")) {
+      const container = label.parentElement;
+      if (container.querySelector("h1,h2,h3")) {
+        label.remove();
+      } else if (container.classList.contains("section-head")) {
+        const heading = doc.createElement("h2");
+        heading.textContent = label.textContent;
+        label.replaceWith(heading);
+      }
+    }
+    for (const metadata of main.querySelectorAll(".post-meta")) {
+      const parts = Array.from(metadata.children);
+      if (parts.length < 2) continue;
+      const separator = doc.createElement("span");
+      separator.setAttribute("aria-hidden", "true");
+      separator.textContent = "·";
+      parts[0].after(" ", separator, " ");
+    }
+    main.querySelectorAll("a[href]").forEach((a) => {
+      const u = a.getAttribute("href");
+      if (/^\/[a-z0-9/-]+$/.test(u) && !u.endsWith("/"))
+        a.setAttribute("href", u + "/");
+    });
+    main.querySelectorAll(".grid-2,.grid-3,.grid-4").forEach((g) => {
+      if (!g.textContent.trim()) g.remove();
+    });
+    articles.set(route, {
+      article: main.innerHTML,
+      title: doc.title,
+      description: doc.querySelector("meta[name=description]")?.content,
+    });
+    dom.window.close();
+  }
 }
-
-/** Swap one head tag's value, failing loudly if the template changed shape. */
-function swap(doc, re, value, name) {
-  if (!re.test(doc)) throw new Error(`prerender: ${name} not found in the template`)
-  return doc.replace(re, (_, a, b) => `${a}${value}${b}`)
+const names = {
+  "/product": "Explore Bylda",
+  "/how-it-works": "How Bylda works",
+  "/faq": "Frequently asked questions",
+  "/waitlist": "Request access",
+};
+for (const path of [...routes, ...articles.keys()]) {
+  const a = articles.get(path),
+    r = render(path, a?.article);
+  const title = esc(
+    a?.title ||
+      r.title ||
+      (names[path]
+        ? names[path] + " | Bylda"
+        : "Bylda | Behavioral sales intelligence for sales managers"),
+  );
+  const description = esc(
+    a?.description ||
+      r.description ||
+      "Find the sales calls worth reviewing, coach one behavior and check what your reps do on later calls.",
+  );
+  let html = page
+    .replace(
+      '<div id="root"></div>',
+      () => '<div id="root">' + r.html + "</div>",
+    )
+    .replace(/<title>.*?<\/title>/, () => "<title>" + title + "</title>")
+    .replace(
+      /(<meta (?:property|name)="(?:og:|twitter:)?(title|description)" content=")[^"]+"/g,
+      (_, prefix, key) =>
+        prefix + (key === "title" ? title : description) + '"',
+    );
+  html = html
+    .replaceAll(
+      'href="https://usebylda.com/"',
+      'href="https://usebylda.com' + path + '"',
+    )
+    .replaceAll(
+      'content="https://usebylda.com/"',
+      'content="https://usebylda.com' + path + '"',
+    );
+  if (path === "/" || path === "/faq")
+    html = html.replace(
+      "</head>",
+      '<script type="application/ld+json">' +
+        JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: questions.map(([name, text]) => ({
+            "@type": "Question",
+            name,
+            acceptedAnswer: { "@type": "Answer", text },
+          })),
+        }) +
+        "</script></head>",
+    );
+  await mkdir("dist" + path, { recursive: true });
+  if (path !== "/") await writeFile("dist" + path + ".html", html);
+  await writeFile("dist" + path + "/index.html", html);
 }
-
-const home = render('/')
-await writeFile(indexPath, page(home, faqJsonLd()))
-console.log(`[prerender] / ${home.length} chars of HTML, ${preloads ? preloads.split('\n').length : 0} font preloads`)
-
-for (const r of productRoutes()) {
-  let doc = page(render(r.path), r.jsonLd)
-  doc = swap(doc, /(<title>)[^<]*(<\/title>)/, esc(r.title), 'title')
-  doc = swap(doc, /(<meta name="description" content=")[^"]*(")/, esc(r.description), 'description')
-  doc = swap(doc, /(<link rel="canonical" href=")[^"]*(")/, r.url, 'canonical')
-  doc = swap(doc, /(<link rel="alternate" hreflang="en" href=")[^"]*(")/, r.url, 'hreflang en')
-  doc = swap(doc, /(<link rel="alternate" hreflang="x-default" href=")[^"]*(")/, r.url, 'hreflang x-default')
-  doc = swap(doc, /(<meta property="og:title" content=")[^"]*(")/, esc(r.title), 'og:title')
-  doc = swap(doc, /(<meta property="og:description" content=")[^"]*(")/, esc(r.description), 'og:description')
-  doc = swap(doc, /(<meta property="og:url" content=")[^"]*(")/, r.url, 'og:url')
-  doc = swap(doc, /(<meta name="twitter:title" content=")[^"]*(")/, esc(r.title), 'twitter:title')
-  doc = swap(doc, /(<meta name="twitter:description" content=")[^"]*(")/, esc(r.description), 'twitter:description')
-  const out = join(dist, r.file)
-  await mkdir(dirname(out), { recursive: true })
-  await writeFile(out, doc)
-  console.log(`[prerender] ${r.path}`)
-}
-
-await rm(ssr, { recursive: true, force: true })
+console.log("Built", routes.length + articles.size, "marketing pages");

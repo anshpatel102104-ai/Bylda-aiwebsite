@@ -51,12 +51,23 @@ export function Mark({ size = 28, className = '', style }: { size?: number; clas
   )
 }
 
-/** Mark plus wordmark, for nav and footer. The mark is drawn large with a soft shadow so the chrome reads on light surfaces. */
+/** Studio signature for the marketing preview. */
 export function Logo({ tone = 'dark', height = 22, className = '' }: { tone?: keyof typeof FILLS; height?: number; className?: string }) {
   return (
-    <span className={`logo ${className}`} style={{ display: 'inline-flex', alignItems: 'center', gap: Math.round(height * 0.6) }}>
-      <Mark size={Math.round(height * 2.6)} style={{ filter: tone === 'dark' ? 'drop-shadow(0 1px 2px rgba(11, 11, 12, .35)) contrast(1.12)' : undefined }} />
-      <Wordmark tone={tone} height={height} />
-    </span>
+    <svg className={`studio-signature ${className}`} style={{ height: height * 1.45, color: tone === 'light' ? 'var(--pearl-0)' : 'var(--ink)' }} viewBox="0 0 154 45" role="img" aria-label="Bylda">
+      <g fill="currentColor" fillRule="evenodd">
+        <path d="M46 4h7v12q2.7-4 8-4c14 0 14 23 0 23q-5.3 0-8-4v3.5h-7Zm7 19.5a5.6 5.9 0 1 0 11.2 0 5.6 5.9 0 1 0-11.2 0" />
+        <path d="M70 12.5h7.6l5.2 14.2L88 12.5h7.2L85.5 37c-2.2 5.4-6.8 6.2-13 5.4V37c4.8.4 6.4-.6 6.6-3Z" />
+        <path d="M96 4h7v30.5h-7Z" />
+        <path d="M122 4h7v30.5h-7V31q-2.6 4-7.4 4c-14 0-14-23 0-23q4.8 0 7.4 4Zm-11 19.5a5.6 5.9 0 1 0 11.2 0 5.6 5.9 0 1 0-11.2 0" />
+        <path d="M131 19.3q.9-7.4 11-7.4c7.4 0 10.7 3.2 10.7 9.6v13h-6.8V32q-2.5 3.2-7.8 3.2c-9.6 0-10.5-12-.9-13.6l8.4-1.3q0-3.6-4-3.6-3.2 0-3.9 2.6Zm14.7 5-5.8 1c-4 .7-3.8 5 .4 5 3.3 0 5.4-2.3 5.4-6Z" />
+      </g>
+      <g fill="var(--studio-accent,#8d2436)" transform="translate(2 0) skewX(-12)">
+        <path d="M5 19 12 13V37L5 31Z" />
+        <path d="M14.5 11 21.5 5V37H14.5Z" />
+        <path d="M24 5 31 10V32L24 37Z" />
+        <path d="M33.5 13 40 19V24L33.5 30Z" />
+      </g>
+    </svg>
   )
 }
