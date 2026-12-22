@@ -1,6 +1,6 @@
 import { memo, type CSSProperties } from 'react'
 import { ChromeRibbon } from '../../brand/ChromeRibbon'
-import { Mark, Wordmark } from '../../brand/Logo'
+import { Signature } from '../../brand/Edition'
 import { AnalysisPanel, CallBehaviors } from '../../ui/AnalysisPanel'
 import { BehaviorTable } from '../../ui/BehaviorTable'
 import { CallTimeline } from '../../ui/CallTimeline'
@@ -31,7 +31,6 @@ const LAYOUT = {
     manager: { left: 684, top: 88, width: 356 },
     phantom: { left: 483, top: 176, width: 134 },
     wordmark: { left: 0, top: 352, width: 1100 },
-    tagline: { left: 0, top: 410, width: 1100 },
     toast: { left: 742, top: 40, width: 260 },
   },
   mobile: {
@@ -48,7 +47,6 @@ const LAYOUT = {
     manager: { left: 20, top: 316, width: 480 },
     phantom: { left: 202, top: 190, width: 116 },
     wordmark: { left: 0, top: 346, width: 520 },
-    tagline: { left: 0, top: 398, width: 520 },
     toast: { left: 130, top: 292, width: 260 },
   },
 } as const
@@ -143,14 +141,13 @@ export function Scene({ f, v }: { f: Frame; v: Variant }) {
           <ResultChart {...p.result} compact={m} style={at(Lo.result)} />
         </div>
         <div style={at(Lo.phantom, { opacity: p.end.phantom, transform: `translate3d(0, ${p.end.phantomY}px, 0) scale(${p.end.phantomScale})` })}>
-          <Mark size={Math.round(Lo.phantom.width * 375 / 333)} style={{ width: '100%', height: 'auto', filter: CHAPTERS[5].env === 'black' ? undefined : 'drop-shadow(0 6px 14px rgba(23, 25, 42, .28)) contrast(1.12)' }} />
-          {/* Deepest point of the Phantom's black body in the mark: the loop pushes in here. */}
+          <div className="sr-end-mark" />
+          {/* The loop pushes into the burgundy mark. */}
           <span data-cue="phantom" style={{ position: 'absolute', left: '39.3%', top: '52%', width: 0, height: 0 }} />
         </div>
-        <div style={at(Lo.wordmark, { opacity: endText, textAlign: 'center', transform: `translate3d(0, ${p.end.phantomY * 0.6}px, 0)` })}>
-          <Wordmark tone={CHAPTERS[5].env === 'black' ? 'light' : 'dark'} height={m ? 30 : 34} title={null} />
+        <div className="sr-end-lockup" style={at(Lo.wordmark, { opacity: endText, transform: `translate3d(0, ${p.end.phantomY * 0.6}px, 0)` })}>
+          <Signature wordmarkOnly />
         </div>
-        <div className="sr-tagline" style={at(Lo.tagline, { opacity: endText * 0.9 })}>Behavioral sales intelligence</div>
       </div>
 
       {f.cut && <Iris r={f.cut.r} />}

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect as useLayoutEffectClient, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { usePauseAnimations, useReducedMotion } from '../../lib/prefs'
 import { CANVAS, DEFAULT_CAMS, render, type Cams, type Variant } from './render'
-import { Logo } from '../../brand/Logo'
+import { Signature } from '../../brand/Edition'
 import { Scene } from './Scene'
 import { CHAPTERS, DURATION } from './timeline'
+import '../../ui/ui.css'
 import './showreel.css'
 
 // The page is prerendered, so layout effects must not run (or warn) on the server.
@@ -29,6 +30,17 @@ function centre(el: HTMLElement, canvas: HTMLElement) {
     n = n.offsetParent as HTMLElement | null
   }
   return { x, y }
+}
+
+export function ShowreelSection() {
+  return (
+    <section className="studio-showreel paper" id="showreel" aria-labelledby="showreel-title">
+      <div className="wrap">
+        <h2 id="showreel-title">See what your team does when you are not on the call.</h2>
+        <Showreel />
+      </div>
+    </section>
+  )
 }
 
 export function Showreel() {
@@ -210,7 +222,7 @@ export function Showreel() {
           <Scene f={frame} v={variant} />
         </div>
 
-        <span className="sr-bug"><Logo tone={frame.navy || CHAPTERS[frame.chapter].env === 'black' ? 'light' : 'dark'} height={variant === 'mobile' ? 9 : 11} /></span>
+        <span className="sr-bug" data-light={frame.navy || chapter.env === 'black' || undefined} aria-hidden="true"><Signature /></span>
         <span className="sr-sample">Sample data</span>
 
         <div className="sr-controls">

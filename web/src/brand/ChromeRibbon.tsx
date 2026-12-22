@@ -19,12 +19,12 @@ export function ChromeRibbon({ variant = 0, width = 44, opacity = 1, className =
     <svg viewBox="0 0 1100 640" preserveAspectRatio="xMidYMid slice" className={className} style={{ opacity, ...style }} aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="0.35">
-          <stop offset="0" stopColor="#f1f2f4" />
-          <stop offset="0.22" stopColor="#a2a7b0" />
-          <stop offset="0.4" stopColor="#f1f2f4" />
-          <stop offset="0.58" stopColor="#7f858f" />
-          <stop offset="0.76" stopColor="#d9dce1" />
-          <stop offset="1" stopColor="#4a4e56" />
+          <stop offset="0" stopColor="var(--ribbon-1, #f1f2f4)" />
+          <stop offset="0.22" stopColor="var(--ribbon-2, #a2a7b0)" />
+          <stop offset="0.4" stopColor="var(--ribbon-3, #f1f2f4)" />
+          <stop offset="0.58" stopColor="var(--ribbon-4, #7f858f)" />
+          <stop offset="0.76" stopColor="var(--ribbon-5, #d9dce1)" />
+          <stop offset="1" stopColor="var(--ribbon-6, #4a4e56)" />
         </linearGradient>
       </defs>
       {(ARCS[variant % 4]).map((d, i) => (
