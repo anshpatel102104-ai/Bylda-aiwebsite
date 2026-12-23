@@ -50,6 +50,7 @@ ${film?`<article class="wrap block split guideBody"><div><small>Practice example
 ${film?'<section class="wrap more"><h2>More sales guides</h2>'+links(path)+'</section>':''}</main>${footer}${home.slice(home.indexOf('<dialog id="contact"'))}`
  await writeFile('dist/'+path+'.html',html)
 }
+const productRoutes=['rep-brief','prospects','ask-bylda','knowledge','monitors','calls'].map(name=>['product/'+name])
 const map=await readFile('sitemap.xml','utf8')
-await writeFile('dist/sitemap.xml',map.replaceAll('https://usebylda.com',origin).replace('<lastmod>2026-10-07</lastmod>', '<lastmod>2026-12-23</lastmod>').replace('</urlset>',[hub,...guides].map(([path])=>'<url><loc>'+origin+'/'+path+'</loc></url>').join('\n')+'\n</urlset>'))
+await writeFile('dist/sitemap.xml',map.replaceAll('https://usebylda.com',origin).replace('<lastmod>2026-10-07</lastmod>', '<lastmod>2026-12-23</lastmod>').replace('</urlset>',[hub,...guides,...productRoutes].filter(([path])=>!map.includes('.com/'+path+'</loc>')).map(([path])=>'<url><loc>'+origin+'/'+path+'</loc></url>').join('\n')+'\n</urlset>'))
 await writeFile('dist/robots.txt',(await readFile('robots.txt','utf8')).replaceAll('https://usebylda.com',origin))
