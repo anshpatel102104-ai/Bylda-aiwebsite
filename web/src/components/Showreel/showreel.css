@@ -4,9 +4,9 @@
 }
 
 .sr {
-  --bg: #eae5dc;
+  --bg: var(--washed);
   --silver-200: var(--line);
-  --silver-300: #bab5aa;
+  --silver-300: var(--hairline-strong);
   --silver-600: var(--muted);
   --chrome-400: #a8475b;
   --font-data: var(--mono);
@@ -23,10 +23,10 @@
   --app-navy-solid: #591826;
   --app-on-dark: var(--paper);
   --app-on-dark-muted: #ead9db;
-  --app-canvas: linear-gradient(128deg, #f7f3ec, #e9dfd7);
-  --app-frost: #fbfaf6cc;
-  --app-inset: #ede8e2b3;
-  --app-inset-solid: #eee9e0;
+  --app-canvas: linear-gradient(128deg, var(--paper), var(--washed));
+  --app-frost: color-mix(in srgb, var(--paper) 80%, transparent);
+  --app-inset: color-mix(in srgb, var(--washed) 70%, transparent);
+  --app-inset-solid: var(--washed);
   --app-focus: #f3e4e5;
   --app-improve-bg: #e2e9dd;
   --app-regress-bg: #f0dfe2;
@@ -36,9 +36,9 @@
   --signal-regress: var(--accent);
   --signal-attention: #8a581d;
   --signal-info: #526b62;
-  --ribbon-1: #f5ebe2;
+  --ribbon-1: var(--paper);
   --ribbon-2: #bca39d;
-  --ribbon-3: #f9f0e7;
+  --ribbon-3: #ffffff;
   --ribbon-4: #a4807c;
   --ribbon-5: #e6cfc5;
   --ribbon-6: #86535b;
@@ -93,10 +93,10 @@
   --px: 30%;
   --py: 78%;
   background:
-    radial-gradient(50% 50% at 92% 6%, #f8f5eb, transparent),
-    radial-gradient(70% 65% at 95% 95%, #d4c9bb, transparent),
+    radial-gradient(50% 50% at 92% 6%, var(--paper), transparent),
+    radial-gradient(70% 65% at 95% 95%, var(--line), transparent),
     radial-gradient(70% 55% at var(--px) var(--py), #e8cdd0, transparent),
-    radial-gradient(75% 70% at var(--lx) var(--ly), #f5efe4, transparent),
+    radial-gradient(75% 70% at var(--lx) var(--ly), var(--paper), transparent),
     var(--bg);
 }
 .sr-bg[data-env='pearl'][data-i='1'] { --lx: 70%; --ly: 10%; --px: 18%; --py: 82%; }
@@ -141,7 +141,7 @@
 .sr-bug[data-light] { --accent: #f2b5bf; color: var(--paper); }
 .sr-glass {
   border-radius: var(--r-xl);
-  background: rgba(248, 247, 245, .52);
+  background: color-mix(in srgb, var(--paper) 52%, transparent);
   border: 1px solid rgba(255, 255, 255, .7);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 30px 60px -30px rgba(11, 11, 12, .25);
   -webkit-backdrop-filter: blur(18px) saturate(1.1);
@@ -173,7 +173,7 @@
 
 /* Overlay controls: real pixels, not scaled with the canvas */
 .sr-sample, .sr-caption, .sr-btn {
-  background: #f8f7f2ed;
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
   color: var(--ink);
   border: 1px solid rgba(11, 11, 12, .08);
   -webkit-backdrop-filter: blur(8px);
