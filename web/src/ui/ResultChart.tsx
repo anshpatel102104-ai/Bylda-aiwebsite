@@ -44,7 +44,7 @@ export function ResultChart({
   return (
     <div
       className={className}
-      style={{ ...style, display: 'grid', gap: 14 }}
+      style={{ ...style, display: 'grid', gap: 'var(--result-gap, 14px)' }}
       role="img"
       aria-label={`Behavior change result for ${RESULT.rep}: ${RESULT.headline} Talk share during objections fell from a median of 65% before the focus to 51% after, across 21 calls. Association, not proof. Sample data.`}
     >
@@ -57,10 +57,10 @@ export function ResultChart({
           {!compact && <div className="br-focus" style={{ color: 'var(--text-2)' }}>{RESULT.focus}</div>}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: compact ? '1fr' : '1fr 270px', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: compact ? '1fr' : '1fr 270px', gap: 'var(--result-gap, 14px)' }}>
           <div className="f-card f-pad" style={{ padding: '18px 20px' }}>
             <div className="f-label">{RESULT.chartLabel}</div>
-            <div className="br-chart" style={{ height: compact ? 180 : undefined, marginTop: 10 }}>
+            <div className="br-chart" style={{ height: compact ? 'var(--result-chart-height, 180px)' : undefined, marginTop: 10 }}>
               <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
                 <defs>
                   <clipPath id={`${id}b`}><rect x="0" y="0" width={SPLIT} height={H} style={{ transform: `scaleX(${m})`, transformOrigin: '0 0' }} /></clipPath>

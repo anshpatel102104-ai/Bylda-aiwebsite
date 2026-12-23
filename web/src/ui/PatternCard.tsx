@@ -59,7 +59,7 @@ export function PatternCard({ head = 1, fill = 1, note = 1, compact = false, cla
             <span><span className="f-tag">{PATTERN.closedWon.read}</span></span>
           </div>
         )}
-        <div style={{ ...rise(ease(clamp(note)), 6), marginTop: 14, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+        <div style={{ ...rise(ease(clamp(note)), 6), marginTop: 'var(--pattern-note-gap, 14px)', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <span className="br-note">Association, not proof</span>
           {!compact && <span className="f-muted" style={{ fontSize: 12 }}>Across 142 calls. Not proof the interruption caused it.</span>}
         </div>

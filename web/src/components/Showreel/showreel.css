@@ -107,14 +107,15 @@
 .sr-ribbon { position: absolute; inset: -8%; width: 116%; height: 116%; max-width: none; transform-origin: 50% 50%; } /* base.css caps svg at 100%, which cut the arcs short of the right edge */
 .sr-layer { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform, opacity; }
 .sr-blur { filter: blur(9px) saturate(.7); }
-.sr-end-mark {
-  width: 100%;
-  aspect-ratio: 44 / 42;
-  background: linear-gradient(126deg, #a64153, var(--app-navy-solid) 47%, #80283b);
-  mask: url("/studio/mark.svg") center / contain no-repeat;
+.sr-end-lockup {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
 }
-.sr-end-lockup .ed-sign { height: 42px; width: auto; margin-inline: auto; }
-.sr[data-variant='mobile'] .sr-end-lockup .ed-sign { height: 36px; }
+.sr-end-lockup .ed-sign { width: 286px; height: auto; }
+.sr[data-variant='mobile'] .sr-end-lockup .ed-sign { width: 252px; }
 /* Match the color at the center of the push so the following iris feels continuous. */
 .sr-iris { position: absolute; inset: 0; pointer-events: none; background: var(--app-navy); }
 .sr-hud { position: absolute; inset: 0; pointer-events: none; }
@@ -145,6 +146,29 @@
   box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 30px 60px -30px rgba(11, 11, 12, .25);
   -webkit-backdrop-filter: blur(18px) saturate(1.1);
   backdrop-filter: blur(18px) saturate(1.1);
+}
+
+.sr[data-variant='desktop'] .bp-row { height: 34px; }
+.sr[data-variant='desktop'] .sr-result { --result-gap: 12px; }
+.sr[data-variant='desktop'] .sr-result .br-chart { height: 230px; }
+.sr[data-variant='desktop'] .sr-result .br-res-row { padding-block: 6px; }
+
+/* Reserve separate space for the stacked cards, confirmation and controls. */
+.sr[data-variant='mobile'] .sr-outcome-pattern,
+.sr[data-variant='mobile'] .sr-outcome-manager { padding: 14px 20px; }
+.sr[data-variant='mobile'] .sr-outcome-pattern {
+  --pattern-note-gap: 10px;
+}
+.sr[data-variant='mobile'] .sr-outcome-pattern .pt-head { margin-top: 8px; }
+.sr[data-variant='mobile'] .sr-outcome-pattern .pt-colhead { height: 24px; margin-top: 8px; }
+.sr[data-variant='mobile'] .sr-outcome-pattern .pt-row { height: 32px; }
+.sr[data-variant='mobile'] .sr-outcome-manager { --manager-queue-gap: 7px; }
+.sr[data-variant='mobile'] .sr-outcome-manager .mg-insight { margin-top: 6px; }
+.sr[data-variant='mobile'] .sr-outcome-manager .mg-row { padding-block: 5px; }
+.sr[data-variant='mobile'] .sr-toast { height: 32px; translate: -50% 0; }
+.sr[data-variant='mobile'] .sr-result {
+  --result-chart-height: 148px;
+  --result-gap: 10px;
 }
 
 /* Overlay controls: real pixels, not scaled with the canvas */

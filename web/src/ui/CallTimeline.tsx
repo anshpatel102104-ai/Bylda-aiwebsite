@@ -166,7 +166,7 @@ export function CallTimeline({
             </div>
           </div>
           <div className="ct-axis" style={rise(laneP(4), 4)}>
-            {[0, 600, 1200, 1800].map(s => (
+            {(compact ? [0, 600, 1200] : [0, 600, 1200, 1800]).map(s => (
               <span key={s} style={{ left: pct(s) }}>{`${s / 60}:00`}</span>
             ))}
             <span style={{ left: '100%', translate: '-100% 0' }}>{CALL.duration}</span>
