@@ -75,3 +75,6 @@ console.log(`[assemble] ${copied} entries -> dist/`)
 const webDist = join(root, 'web', 'dist')
 await cp(webDist, out, { recursive: true })
 console.log('[assemble] web/dist -> dist/ (homepage)')
+
+// Layer the campaign homepage and static coaching library over the existing routes.
+await import('./guides.mjs')

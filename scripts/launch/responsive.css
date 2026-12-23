@@ -1,0 +1,95 @@
+@media(max-width:1080px){
+.wrap{width:calc(100% - 56px)}
+nav,.actions{gap:18px}
+.intro p{font-size:18px}
+h2{font-size:54px}
+h3{font-size:31px}
+}
+@media(max-width:930px){
+#burger{display:grid;gap:4px;place-content:center;width:39px;height:44px}
+#burger b{background:var(--ink);height:2px;width:19px}
+nav{display:none;position:absolute;top:100%;left:0;width:100%;background:white;box-shadow:0 20px 25px #0001;padding:18px 24px;overflow:auto;max-height:80dvh}
+nav.open{display:block}
+nav>a,.drop button{display:block;width:100%;padding:12px;text-align:left}
+.menu{position:static;padding:0;box-shadow:none;border:0;max-width:100%}
+.menu a{padding:10px 12px}
+.hero .split{padding-block:55px 72px}
+h1{font-size:5.85vw}
+.intro p{font-size:17px;margin-top:22px}
+.buttons{gap:8px}
+.buttons>*{padding:0 15px;font-size:14px;height:45px}
+.tour{grid-template-columns:40% 56%}
+.tabs{overflow:auto;scrollbar-width:none}
+.roles article{padding:24px}
+td,th{padding:14px;font-size:14px}
+}
+@media(max-width:740px){
+.wrap{width:calc(100% - 36px)}
+.actions{gap:8px}.actions>a{display:none}
+.bar{height:64px}.brand{font-size:30px;gap:6px}.brand img{width:24px}
+.actions .cta{height:39px;padding:0 15px;font-size:13px}
+#productMenu{grid-template-columns:1fr}
+.split,.faq,.hero .split{grid-template-columns:100%;gap:32px}
+.block,.band{padding-block:66px}
+h2{font-size:clamp(35px,9.8vw,50px);line-height:1.02}
+h3{font-size:30px}
+.hero .split{padding-block:37px 62px;gap:38px}
+h1{font-size:clamp(39px,12.5vw,64px)}
+.tag{font-size:12px;margin-bottom:19px}
+.intro p,h2+p,.center>p{font-size:17px;margin-top:22px}
+.buttons{margin-top:25px}
+.buttons>*{flex:1;gap:8px;font-size:14px;padding:0 12px;height:47px}
+.display{font-size:clamp(32px,8.25vw,51px);line-height:1;margin-bottom:28px}
+.display br{display:none}
+#showreel{padding-block:36px 60px}
+.roles,.lab{margin-top:32px;gap:17px}
+.tabs{margin:33px 0}
+.tabs button{font-size:16px;padding-inline:9px}
+.clip{border-radius:14px}
+.dayNav{margin-bottom:17px}
+.player,.queue{padding:22px}
+#moments{display:flex;gap:6px;flex-wrap:wrap}
+#moments button{padding:9px 13px;font-size:14px}
+.player .row{font-size:14px}
+blockquote{font-size:26px}
+td,th{padding:12px 8px;font-size:12px;overflow-wrap:anywhere}
+.faq{gap:12px}
+summary{font-size:19px}
+.end{padding:36px 25px;display:grid;gap:26px}
+.end h2{font-size:38px}
+footer .wrap{grid-template-columns:repeat(3,1fr);gap:28px 10px;font-size:13px}
+footer .brand{grid-column:1/-1}
+aside:not([hidden]){gap:10px;font-size:12px;padding:9px 12px}
+aside .cta{font-size:12px}
+}
+@media(max-width:370px){
+.buttons>*{font-size:13px;padding:0 10px}
+.buttons small{display:none}
+.actions .cta span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}
+}@media(max-width:960px){
+.weekArt{padding:22px}.weekDetail{padding:15px}.weekDetail strong{font-size:18px}
+.quote{min-height:3.3em}
+.measure,.script{padding:24px}
+.hero .buttons{gap:10px}
+.hero .buttons>*{font-size:13px;padding-inline:12px}
+}
+@media(max-width:740px){
+#liveFilm{height:520px}
+.hero .split{gap:49px}
+.signal{max-width:500px;margin:auto}
+.quote{min-height:2.3em;font-size:clamp(21px,6vw,27px)}
+#sculpture{margin-top:8px}
+.display{font-size:clamp(32px,9vw,46px)}
+.roles{gap:14px}
+.hero .buttons>*{padding-inline:9px}
+.weekArt .mini{border-radius:21px;border-width:4px}
+.weekArt{max-width:460px}
+.dayNav{justify-content:space-between;gap:10px}
+#days{min-height:140px}
+.script p{font-size:17px}
+.script div:last-child p{font-size:23px}
+.weekDetail small{font-size:10px}
+}

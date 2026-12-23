@@ -143,6 +143,7 @@ for (const path of [...routes, ...articles.keys()]) {
         }) +
         "</script></head>",
     );
+  html = html.replaceAll("https://usebylda.com/", "https://www.usebylda.com/");
   await mkdir("dist" + path, { recursive: true });
   if (path !== "/") await writeFile("dist" + path + ".html", html);
   await writeFile("dist" + path + "/index.html", html);

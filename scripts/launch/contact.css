@@ -1,0 +1,61 @@
+.filmActions,.leadTop,.sendRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.filmActions{margin-top:18px;flex-wrap:wrap}
+.filmActions .link{display:flex;align-items:center;gap:9px;margin:0;font-size:15px;padding-block:8px}
+.filmActions button:last-child{color:var(--red)}
+#contact{background:white;width:min(478px,calc(100% - 24px));max-height:calc(100dvh - 28px);border-radius:24px;color:var(--ink);overscroll-behavior:contain;box-shadow:0 24px 90px #170b0b4d}
+#contact[open]{animation:leadIn .18s var(--out)}
+#contact::backdrop{background:#1c191788;backdrop-filter:blur(7px)}
+#contact [hidden]{display:none}
+@keyframes leadIn{from{transform:translateY(10px)}}
+.leadPanel{padding:28px 36px 31px}
+.leadTop .brand{font-size:29px;gap:7px}
+.leadTop img{width:23px}
+.closeLead{height:38px;width:38px;line-height:1;font-size:24px;border-radius:50%;background:var(--paper);color:var(--muted)}
+.closeLead:hover{background:var(--rule)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 24px}
+.steps span{font-size:13px;font-weight:500;color:var(--muted);border-top:3px solid var(--rule);padding-top:7px}
+.steps span:first-child,#contact[data-step="2"] .steps span{color:var(--red);border-color:var(--red)}
+#leadTitle{font-size:38px;line-height:1.08;outline:0}
+#leadIntro{font-size:15px;margin:9px 0 21px;line-height:1.45}
+#leadForm fieldset{border:none;padding:0;min-width:0;margin:0;display:grid;gap:15px}
+#leadForm label{font-size:14px;font-weight:500;display:block;min-width:0}
+#leadForm input,#leadForm select{display:block;margin-top:5px;width:100%;min-width:0;height:48px;padding:0 13px;background:#fff;border:1px solid #cdc9c6;border-radius:10px;font:400 16px var(--text);color:var(--ink)}
+#leadForm input:focus,#leadForm select:focus{outline:none;box-shadow:0 0 0 3px #9b0e1c16;border-color:var(--red)}
+#leadForm input::placeholder,#leadForm select:invalid{color:#726e68}
+#leadForm option{color:var(--ink)}
+#leadForm :user-invalid{border-color:var(--red)}
+#leadForm .cta,#leadDone{width:100%;height:49px}
+#leadForm .cta{margin-top:6px}
+#goBack{white-space:nowrap;padding:10px 12px 10px 0;font-size:15px;font-weight:500}
+#goBack:hover{color:var(--red)}
+#leadInfo{display:block;text-align:center;margin-top:15px;font-size:12px;color:var(--muted)}
+#leadError:not(:empty){font-size:14px;color:var(--red);margin-top:14px}
+#verify:empty{display:none}
+#leadForm button:disabled{cursor:wait;opacity:.65}
+#contact[data-step="3"] #leadTitle{margin-top:36px}
+@media(max-width:520px){
+.leadPanel{padding:22px}
+#leadTitle{font-size:32px}
+.steps{margin:17px 0 20px}
+.filmActions .link{font-size:13px}
+}
+@media(max-width:370px){
+.leadPanel{padding:17px}
+#contact .cta{font-size:14px;padding-inline:11px}
+aside span{display:none}
+}
+@media(prefers-reduced-motion:reduce){#contact[open]{animation:none}}
+
+.guideLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;margin-top:35px}
+.guideLinks a{font:700 23px/1.2 var(--heading);letter-spacing:-.035em;padding:22px 0;border-top:1px solid #cdc9c6}
+.guideLinks a:hover{color:var(--red)}
+.deck{font-size:19px;margin-top:24px;color:var(--muted);max-width:640px}
+.example{border-radius:18px;width:100%;box-shadow:0 14px 40px #231a1614}
+.guideBody{align-items:start}
+.guideBody small{display:block;color:var(--red);margin-bottom:20px;font-weight:500}
+.guideBody h2,.more h2{font-size:clamp(36px,4vw,52px);line-height:1.06}
+.guideBody h3{font-size:29px}
+.guideBody section+section{border-top:1px solid var(--rule);padding-top:26px;margin-top:26px}
+.guideBody p{margin-top:14px;font-size:17px}
+.more{padding-bottom:64px}
+@media(max-width:740px){.guideLinks{grid-template-columns:1fr}.guideLinks a{font-size:20px}.guideBody{gap:44px}}
