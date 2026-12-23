@@ -22,15 +22,6 @@ const moments=[
  ['14:41','Jordan','We can work with the cost. What does your rollout currently look like?','Jordan offers price flexibility before clarifying the risk.','Try reflecting the priority first. “It sounds like the transition is the bigger worry. What would a smooth switch look like?”'],
  ['14:57','Buyer','We’d need our operations lead involved before moving ahead.','The buyer identifies someone who needs to be involved.','Confirm a next step. “Would it help to include your operations lead in a rollout discussion?”']
 ]
-const questions=[
- ['What does Bylda look for?','Bylda follows observable actions such as asking about a concern, listening to the answer and confirming a next step. Each finding can be checked against the exchange.'],
- ['Do I need to listen to every call?','Start with the team overview, then open the calls behind a pattern. The timeline takes you to the relevant exchange so you can review it in context.'],
- ['How is this different from a call summary?','A summary tells you what came up. Bylda also shows how a rep responded and whether a similar response appears across other calls.'],
- ['What counts as an opportunity?','It depends on the behavior. For objection clarification, the buyer first needs to express a concern. Calls without a concern don’t count against the rep.'],
- ['Can a rep see their own feedback?','The rep view includes personal examples, a practice objective and a way to review progress. The manager view covers the team.'],
- ['Does a pattern explain why a deal closed?','A pattern shows what happened together. Buyer priorities, deal context and sample size all matter when interpreting the result.'],
- ['Is this live customer data?','These examples use fictional conversations. The walkthrough is silent and all interactions here are simulated.']
-]
 function select(list,i){list.forEach((el,k)=>{el.classList.toggle('active',k===i);el.setAttribute('aria-pressed',String(k===i))})}
 function pauseLabel(button,paused,what){
  button.classList.toggle('paused',paused);button.ariaLabel=(paused?'Play ':'Pause ')+what
@@ -172,7 +163,6 @@ $('#playCall').onclick=()=>{
 }
 $('#reveal').onclick=()=>{stopCall();$('#note').hidden=!$('#note').hidden;$('#reveal').textContent=$('#note').hidden?'Show coaching note →':'Hide coaching note ↑'}
 updateCall()
-$('#questions').innerHTML=questions.map(([q,a])=>`<details name="question"><summary>${q}</summary><p>${a}</p></details>`).join('')
 let dismissed=false
 $('aside button:last-child').onclick=()=>{dismissed=true;$('aside').hidden=true}
 function onScroll(){

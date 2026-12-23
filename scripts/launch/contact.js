@@ -103,7 +103,7 @@
    error.textContent='We couldn’t confirm delivery. Try again or email hello@usebylda.com.'
   }finally{busy=false;updateMode()}
  }
- function route(){if(location.hash==='#contact')openLead('Direct')}
+ function route(){if(location.hash==='#contact'||location.pathname==='/waitlist')openLead('Direct')}
  addEventListener('hashchange',route)
  route()
 })()

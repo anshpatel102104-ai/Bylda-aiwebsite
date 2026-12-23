@@ -7,6 +7,31 @@
   "rewrites": [],
   "redirects": [
     {
+      "source": "/product/coach-queue",
+      "destination": "/product/daily-brief",
+      "permanent": true
+    },
+    {
+      "source": "/product/team-trends",
+      "destination": "/product/behavior-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/product/outcome-graph",
+      "destination": "/behavior-graph",
+      "permanent": true
+    },
+    {
+      "source": "/product/buyer-models",
+      "destination": "/product/prospects",
+      "permanent": true
+    },
+    {
+      "source": "/product/simulations",
+      "destination": "/product/coaching-focus",
+      "permanent": true
+    },
+    {
       "source": "/book",
       "destination": "/waitlist",
       "permanent": true

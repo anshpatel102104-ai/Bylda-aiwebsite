@@ -117,7 +117,7 @@ summary:after{content:"+"}details[open] summary:after{content:"−"}
 details p{margin-top:18px;color:var(--muted)}
 .end{padding:72px;background:linear-gradient(100deg,#9b0e1c,#6e101b88),url(assets/hands.jpg) center/cover;border-radius:24px;color:white;display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
 .end h2{font-size:50px}
-footer .wrap{display:grid;align-items:start;grid-template-columns:2fr repeat(3,1fr);padding:65px 0;gap:25px;font-size:14px}
+footer .wrap{display:grid;align-items:start;grid-template-columns:1.7fr repeat(4,1fr);padding:65px 0;gap:25px;font-size:14px}
 footer div div a,footer small{display:block;color:#d6d3d1;margin-top:12px}
 footer small{grid-column:1/-1;border-top:1px solid #fff3;padding-top:22px}
 aside:not([hidden]){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;gap:16px;background:var(--ink);box-shadow:0 7px 25px #0003;color:#fff;font-size:14px;border-radius:14px;padding:10px 18px;white-space:nowrap;z-index:20}
@@ -177,3 +177,10 @@ body:has(dialog[open]){overflow:hidden}
 #days p{font-size:18px}
 #moments button{padding:10px 14px;border-radius:24px}
 .queue h3{margin-top:24px;font-size:28px}
+
+.signin{display:none!important}
+footer .footLead p{color:#d6d3d1;margin:16px 0 0;max-width:230px}
+footer small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
+footer small a{margin-left:20px}footer a:hover{color:white;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:930px){footer .wrap{grid-template-columns:repeat(4,1fr)}footer .footLead{grid-column:1/-1}}
+@media(max-width:740px){.signin{display:block!important}footer .wrap{grid-template-columns:1fr 1fr;gap:32px 18px}footer small a:first-child{margin-left:0}footer div div a{padding-block:3px;margin-top:9px}}
