@@ -42,7 +42,7 @@ export function ManagerView({ insight = 1, rows = 1, compact = false, className 
             </>
           )}
         </div>
-        <div className="f-hair" style={{ marginTop: compact ? 14 : 18, paddingTop: 14 }}>
+        <div className="f-hair" style={{ marginTop: compact ? 'var(--manager-queue-gap, 14px)' : 18, paddingTop: 'var(--manager-queue-gap, 14px)' }}>
           <div className="f-label f-label-strong">Coach today</div>
           {list.map((c, i) => {
             const p = ease(clamp(rows * list.length * 1.4 - i))

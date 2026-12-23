@@ -21,8 +21,8 @@ export const CANVAS: Record<Variant, { w: number; h: number }> = {
 
 /** Fallback camera targets until the DOM has been measured. */
 export const DEFAULT_CAMS: Record<Variant, Cams> = {
-  desktop: { marker: { x: 590, y: 300 }, toast: { x: 870, y: 60 }, gotit: { x: 240, y: 520 }, phantom: { x: 545, y: 300 } },
-  mobile: { marker: { x: 270, y: 330 }, toast: { x: 260, y: 312 }, gotit: { x: 150, y: 560 }, phantom: { x: 255, y: 310 } },
+  desktop: { marker: { x: 590, y: 300 }, toast: { x: 870, y: 60 }, gotit: { x: 240, y: 520 } },
+  mobile: { marker: { x: 270, y: 330 }, toast: { x: 260, y: 312 }, gotit: { x: 150, y: 560 } },
 }
 
 /**
@@ -81,7 +81,7 @@ function hud(t: number, v: Variant, cams: Cams, W: number, H: number): Hud {
 }
 
 /** Zoom reached when a push fully fills the frame with the target's colour. */
-const PUSH_SCALE = { marker: 21, toast: 20, gotit: 19, phantom: 15 }
+const PUSH_SCALE = { marker: 21, toast: 20, gotit: 19 }
 /**
  * Each push ends with the frame filled by the target's navy. On pearl a
  * crossfade out of navy reads as a grey wash, so the next chapter opens
@@ -121,7 +121,7 @@ export interface Frame {
     result: { head: number; before: number; focus: number; after: number; medians: number; rows: number; note: number }
     pattern: { head: number; fill: number; note: number }
     manager: { insight: number; rows: number }
-    end: { content: number; contentScale: number; phantom: number; phantomY: number; phantomScale: number }
+    end: { content: number; contentScale: number; logo: number; logoY: number; logoScale: number }
   }
 }
 
@@ -191,8 +191,7 @@ export function render(tIn: number, v: Variant, cams: Cams = DEFAULT_CAMS[v]): F
       transform: t < 29.3 ? land(t, 24.35, 0.8, F) : push(t, 29.3, 30.5, cams.gotit, PUSH_SCALE.gotit, F),
     }
   }
-  // Measure: the result lands, pulls back to the official mark, then dissolves to the start
-  // (pearl to pearl). The dark film pushed into the Phantom here; on pearl that cut flashes black.
+  // Measure: the result lands, pulls back to the Bylda signature, then dissolves to the start.
   if (t >= 30.35) {
     L[5] = { show: true, opacity: t >= 30.5 ? 1 - S(37.55, 38.0) : 0, transform: land(t, 30.35, 0.8, F) }
   }
@@ -240,9 +239,9 @@ export function render(tIn: number, v: Variant, cams: Cams = DEFAULT_CAMS[v]): F
       end: {
         content: 1 - S(36.1, 36.6),
         contentScale: lerp(1, 0.62, easeInOut(S(36.0, 36.7))),
-        phantom: E(36.3, 37.1),
-        phantomY: (1 - E(36.3, 37.1)) * 14,
-        phantomScale: lerp(0.92, 1, E(36.3, 37.1)),
+        logo: E(36.3, 37.1),
+        logoY: (1 - E(36.3, 37.1)) * 14,
+        logoScale: lerp(0.92, 1, E(36.3, 37.1)),
       },
     },
   }

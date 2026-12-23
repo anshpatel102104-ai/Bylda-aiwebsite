@@ -22,32 +22,27 @@ const LAYOUT = {
     analysis: { left: 56, top: 92, width: 540 },
     behaviors: { left: 612, top: 92, width: 432 },
     profile: { left: 150, top: 74, width: 800 },
-    window: { left: 70, top: 36, width: 960, height: 568 },
+    window: { left: 70, top: 48, width: 960, height: 490 },
     brief: { left: 40, top: 30, width: 880 },
-    glass: { left: 0, top: 190, width: 960, height: 378 },
-    focus: { left: 110, top: 250, width: 880 },
+    glass: { left: 0, top: 161, width: 960, height: 329 },
+    focus: { left: 110, top: 220, width: 880 },
     result: { left: 70, top: 58, width: 960 },
-    pattern: { left: 48, top: 128, width: 624 },
-    manager: { left: 684, top: 88, width: 356 },
-    phantom: { left: 483, top: 176, width: 134 },
-    wordmark: { left: 0, top: 352, width: 1100 },
+    pattern: { left: 56, top: 92, width: 608 },
+    manager: { left: 680, top: 92, width: 364 },
     toast: { left: 742, top: 40, width: 260 },
   },
   mobile: {
-    timeline: { left: 20, top: 140, width: 480 },
+    timeline: { left: 20, top: 104, width: 480 },
     analysis: { left: 20, top: 56, width: 480 },
-    behaviors: { left: 20, top: 520, width: 480 },
-    profile: { left: 20, top: 52, width: 480 },
-    window: { left: 12, top: 40, width: 496, height: 570 },
+    profile: { left: 20, top: 58, width: 480 },
+    window: { left: 12, top: 58, width: 496, height: 485 },
     brief: { left: 16, top: 16, width: 464 },
-    glass: { left: 0, top: 160, width: 496, height: 410 },
-    focus: { left: 24, top: 216, width: 472 },
-    result: { left: 20, top: 56, width: 480 },
-    pattern: { left: 20, top: 40, width: 480 },
-    manager: { left: 20, top: 316, width: 480 },
-    phantom: { left: 202, top: 190, width: 116 },
-    wordmark: { left: 0, top: 346, width: 520 },
-    toast: { left: 130, top: 292, width: 260 },
+    glass: { left: 0, top: 140, width: 496, height: 345 },
+    focus: { left: 24, top: 194, width: 472 },
+    result: { left: 20, top: 60, width: 480 },
+    pattern: { left: 20, top: 60, width: 480 },
+    manager: { left: 20, top: 330, width: 480 },
+    toast: { left: 260, top: 291, width: 260 },
   },
 } as const
 
@@ -80,8 +75,6 @@ export function Scene({ f, v }: { f: Frame; v: Variant }) {
   const Lo = LAYOUT[v]
   const m = v === 'mobile'
   const { p } = f
-  // End-card type arrives with the mark; the whole card dissolves with its layer into the loop.
-  const endText = p.end.phantom
   const layer = (i: number): CSSProperties => ({
     visibility: f.layers[i].show ? 'visible' : 'hidden',
     opacity: f.layers[i].opacity,
@@ -99,7 +92,7 @@ export function Scene({ f, v }: { f: Frame; v: Variant }) {
       {/* Behavior */}
       <div className="sr-layer" style={layer(1)} data-env={CHAPTERS[1].env}>
         <AnalysisPanel type={p.analysis.type} compact={m} className="f-float" style={at(Lo.analysis)} />
-        {!m && <CallBehaviors {...p.behaviors} className="f-float" style={at(Lo.behaviors)} />}
+        {!m && <CallBehaviors {...p.behaviors} className="f-float" style={at(LAYOUT.desktop.behaviors)} />}
       </div>
 
       {/* Pattern */}
@@ -109,8 +102,8 @@ export function Scene({ f, v }: { f: Frame; v: Variant }) {
 
       {/* Outcome: the team pattern, then the manager assigns coaching */}
       <div className="sr-layer" style={layer(3)} data-env={CHAPTERS[3].env}>
-        <PatternCard {...p.pattern} compact={m} className="f-float" style={at(Lo.pattern)} />
-        <ManagerView {...p.manager} compact={m} className="f-float" style={at(Lo.manager)} />
+        <PatternCard {...p.pattern} compact={m} className="f-float sr-outcome-pattern" style={at(Lo.pattern)} />
+        <ManagerView {...p.manager} compact={m} className="f-float sr-outcome-manager" style={at(Lo.manager)} />
         <div className="sr-toast" data-cue="toast" style={at(Lo.toast, { opacity: p.toast, transform: `translate3d(0, ${(1 - p.toast) * 10}px, 0)`, borderColor: p.toastQuiet > 0 ? 'transparent' : undefined })}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style={{ opacity: 1 - p.toastQuiet }}>
             <circle cx="8" cy="8" r="8" fill="var(--signal-improve)" />
@@ -138,15 +131,10 @@ export function Scene({ f, v }: { f: Frame; v: Variant }) {
       {/* Measure, then pull back to the official mark */}
       <div className="sr-layer" style={layer(5)} data-env={CHAPTERS[5].env}>
         <div className="sr-layer" style={{ opacity: p.end.content, transform: `scale(${p.end.contentScale})`, transformOrigin: '50% 50%' }}>
-          <ResultChart {...p.result} compact={m} style={at(Lo.result)} />
+          <ResultChart {...p.result} compact={m} className="sr-result" style={at(Lo.result)} />
         </div>
-        <div style={at(Lo.phantom, { opacity: p.end.phantom, transform: `translate3d(0, ${p.end.phantomY}px, 0) scale(${p.end.phantomScale})` })}>
-          <div className="sr-end-mark" />
-          {/* The loop pushes into the burgundy mark. */}
-          <span data-cue="phantom" style={{ position: 'absolute', left: '39.3%', top: '52%', width: 0, height: 0 }} />
-        </div>
-        <div className="sr-end-lockup" style={at(Lo.wordmark, { opacity: endText, transform: `translate3d(0, ${p.end.phantomY * 0.6}px, 0)` })}>
-          <Signature wordmarkOnly />
+        <div className="sr-end-lockup" style={{ opacity: p.end.logo, transform: `translateY(${p.end.logoY}px) scale(${p.end.logoScale})` }}>
+          <Signature />
         </div>
       </div>
 

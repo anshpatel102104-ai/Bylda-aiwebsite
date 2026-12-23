@@ -222,8 +222,8 @@ export function Showreel() {
           <Scene f={frame} v={variant} />
         </div>
 
-        <span className="sr-bug" data-light={frame.navy || chapter.env === 'black' || undefined} aria-hidden="true"><Signature /></span>
-        <span className="sr-sample">Sample data</span>
+        <span className="sr-bug" data-light={frame.navy || chapter.env === 'black' || undefined} style={{ opacity: 1 - frame.p.end.logo }} aria-hidden="true"><Signature /></span>
+        <span className="sr-sample" style={{ opacity: 1 - frame.p.end.logo }}>Sample data</span>
 
         <div className="sr-controls">
           <button
