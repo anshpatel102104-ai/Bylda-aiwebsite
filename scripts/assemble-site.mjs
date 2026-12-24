@@ -10,7 +10,7 @@
  * landing page, so nothing is overlaid on top of it. The app source stays in
  * the repo but is not part of the deployed site.
  */
-import { cp, rm, mkdir, readdir } from 'node:fs/promises'
+import { cp, rm, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -75,3 +75,15 @@ console.log(`[assemble] ${copied} entries -> dist/`)
 const webDist = join(root, 'web', 'dist')
 await cp(webDist, out, { recursive: true })
 console.log('[assemble] web/dist -> dist/ (homepage)')
+
+// Both the Studio pages and the older marketing pages can be an entry point.
+// Load before form scripts so each page shares the same tab's visit context.
+const attributionScript = '<script src="/waitlist-attribution.js"></script>'
+for (const entry of await readdir(out, { recursive: true })) {
+  if (!entry.endsWith('.html')) continue
+  const file = join(out, entry)
+  const html = await readFile(file, 'utf8')
+  if (/<head(?:\s[^>]*)?>/i.test(html)) {
+    await writeFile(file, html.replace(/<head(?:\s[^>]*)?>/i, head => head + '\n' + attributionScript))
+  }
+}

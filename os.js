@@ -540,7 +540,8 @@
       referrer: document.referrer,
       utmSource: params.get("utm_source") || "",
       utmMedium: params.get("utm_medium") || "",
-      utmCampaign: params.get("utm_campaign") || ""
+      utmCampaign: params.get("utm_campaign") || "",
+      ...window.byldaWaitlistAttribution
     };
     Object.entries(attribution).forEach(([name, value]) => {
       const input = $(`input[name="${name}"]`, form);
