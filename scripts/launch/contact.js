@@ -81,7 +81,7 @@
   if(!active&&!emailFallback){form.reset();show(3);return}
   const field=name=>form.elements[name].value.trim()
   requestId ||= crypto.randomUUID()
-  const payload={name:field('name'),email:field('email'),company:field('company'),size:field('size'),calls:field('calls'),industry:field('industry')==='Other'?field('custom'):field('industry'),website:field('website'),id:requestId,source}
+  const payload={name:field('name'),email:field('email'),company:field('company'),size:field('size'),calls:field('calls'),industry:field('industry')==='Other'?field('custom'):field('industry'),website:field('website'),id:requestId,source,visit:window.byldaWaitlistAttribution}
   if(!active){
    const body=['I would like to arrange a Bylda demo.',payload.name,payload.email,payload.company,'Sales reps: '+payload.size,'Average calls per week: '+payload.calls,'Industry: '+payload.industry].join('\n')
    location.href='mailto:hello@usebylda.com?subject=Bylda%20demo%20request&body='+encodeURIComponent(body)

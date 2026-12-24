@@ -10,6 +10,9 @@ export function validate(data){
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(clean(id,36)))return null
  return {name,email,company,size,calls:Number(data.calls),industry,source,id}
 }
+// Where the visit began, recorded by waitlist-attribution.js. Optional, and never blocks a request.
+const visitLimits={landingPath:300,referrer:500,utmSource:160,utmMedium:160,utmCampaign:200}
+export const attribution=visit=>Object.fromEntries(Object.entries(visitLimits).map(([k,n])=>[k,clean(visit?.[k],n)]))
 export async function writeSheet(url,token,payload,post=fetch){
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)||token.length<32)throw Error('Invalid configuration')
  const r=await post(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,...payload}),signal:AbortSignal.timeout(15000)})
@@ -20,19 +23,20 @@ export async function writeSheet(url,token,payload,post=fetch){
 
 // Until the demo sheet's Apps Script is deployed, requests go to the waitlist sheet
 // that api/waitlist.js already writes to, so none are lost.
-async function writeWaitlist({SHEET_WEBHOOK_URL:url,SHEET_WEBHOOK_TOKEN:token},lead,post=fetch){
+async function writeWaitlist({SHEET_WEBHOOK_URL:url,SHEET_WEBHOOK_TOKEN:token},lead,post=fetch,visit={}){
  const text=v=>/^[=+@'\-]/.test(v)?"'"+v:v
  const row={submittedAt:new Date().toISOString(),name:text(lead.name),email:text(lead.email),company:text(lead.company),size:text(lead.size),industry:text(lead.industry),source:'Demo request / '+lead.source,note:'Average calls per week: '+lead.calls+'. Request '+lead.id}
+ for(const [k,v] of Object.entries(visit))row[k]=text(v)
  const r=await post(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,row}),signal:AbortSignal.timeout(15000)})
  if(!r.ok||(await r.json()).ok!==true)throw Error('Waitlist write unconfirmed')
 }
-export async function deliver(env,row,post=fetch){
+export async function deliver(env,row,post=fetch,visit){
  const waitlist=!!(env.SHEET_WEBHOOK_URL&&env.SHEET_WEBHOOK_TOKEN)
  if(env.BYLDA_DEMO_URL&&env.BYLDA_DEMO_KEY){
   try{return await writeSheet(env.BYLDA_DEMO_URL,env.BYLDA_DEMO_KEY,{row},post)}
   catch(e){console.error('[contact] demo sheet write failed:',e.message);if(!waitlist)throw e}
  }
- return writeWaitlist(env,row,post)
+ return writeWaitlist(env,row,post,visit)
 }
 
 export default async function contact(req,res){
@@ -50,7 +54,7 @@ export default async function contact(req,res){
   const check=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret,response}),signal:AbortSignal.timeout(7000)})
   const verdict=await check.json()
   if(!check.ok||!verdict.success||!['www.usebylda.com','usebylda.com'].includes(verdict.hostname))return res.status(403).json({ok:false})
-  await deliver(env,row)
+  await deliver(env,row,fetch,attribution(req.body.visit))
   return res.status(200).json({ok:true,id:row.id})
  }catch(e){console.error('[contact]',e.message);return res.status(502).json({ok:false})}
 }

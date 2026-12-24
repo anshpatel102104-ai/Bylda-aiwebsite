@@ -7,6 +7,13 @@ const preview = import.meta.env.VITE_LIVE_WAITLIST !== 'true'
 
 declare global {
   interface Window {
+    byldaWaitlistAttribution?: Readonly<{
+      landingPath: string
+      referrer: string
+      utmSource: string
+      utmMedium: string
+      utmCampaign: string
+    }>
     turnstile?: {
       render: (el: HTMLElement, opts: { sitekey: string; callback: (t: string) => void; 'expired-callback'?: () => void; appearance?: string }) => string
       reset: (id?: string) => void
@@ -93,11 +100,13 @@ export function RequestAccess() {
     const params = new URLSearchParams(window.location.search)
     Object.assign(body, {
       source: access.source,
-      landingPath: window.location.pathname,
-      referrer: document.referrer.slice(0, 500),
-      utmSource: params.get('utm_source') ?? '',
-      utmMedium: params.get('utm_medium') ?? '',
-      utmCampaign: params.get('utm_campaign') ?? '',
+      ...(window.byldaWaitlistAttribution ?? {
+        landingPath: window.location.pathname,
+        referrer: document.referrer.slice(0, 500),
+        utmSource: params.get('utm_source') ?? '',
+        utmMedium: params.get('utm_medium') ?? '',
+        utmCampaign: params.get('utm_campaign') ?? '',
+      }),
       'cf-turnstile-response': token,
     })
     if (!token) { setError('Still verifying your browser. Give it a moment and try again.'); return }

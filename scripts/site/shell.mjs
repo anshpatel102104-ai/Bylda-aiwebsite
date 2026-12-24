@@ -34,7 +34,7 @@ ${noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <meta property="og:image" content="${origin}/assets/bylda-coaching.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#9b0e1c">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}</script>
-<link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/satoshi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/mark.svg"><link rel="preload" href="/assets/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/responsive.css"><link rel="stylesheet" href="/contact.css"><link rel="stylesheet" href="/pages.css">
 <script defer src="/guide.js"></script><script defer src="/contact.js"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
