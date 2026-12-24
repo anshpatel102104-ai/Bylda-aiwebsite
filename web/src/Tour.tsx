@@ -27,12 +27,12 @@ export function Hero() {
       <div className="wrap hero-grid">
         <div className="intro">
           <h1>
-            Coach your reps <em>to close more deals.</em>
+            Find the calls <em>costing you deals.</em>
           </h1>
           <p className="lede">
-            Bylda listens to sales calls and analyzes how reps handle objections
-            and next steps. It coaches each rep on what to say next and
-            refines your scripts to convert more leads.
+            Bylda reviews every recorded sales call, flags the missed objections
+            and weak next steps, and tells each rep what to say next. Then it
+            shows whether win rates follow.
           </p>
           <CTA source="hero" />
         </div>
@@ -281,10 +281,11 @@ export function Evidence() {
     <section className="evidence-band paper">
       <div className="wrap evidence-layout">
         <div>
-          <h2>Use the calls you already record.</h2>
+          <h2>Start with the calls you already record.</h2>
           <p className="lede">
-            Connect your recording tools or upload audio. Bylda links coaching
-            feedback to the original conversation so you can hear it in context.
+            No new tools for reps. Connect your dialer or meeting recorder, or
+            upload audio. Every coaching note links back to the exact moment in
+            the call, so managers can verify it before they act on it.
           </p>
           <a href="/integrations/" className="more">See integrations <ArrowUpRight /></a>
         </div>
@@ -352,7 +353,8 @@ export function Closing() {
       <div className="wrap" data-moment="liquid-type">
         <h2 className="mo-lt__type">What’s costing your team deals?</h2>
         <p className="lede">
-          Bring a week of calls. We’ll help you pinpoint what’s holding each rep back and what to coach first.
+          Bring one week of recorded calls. You’ll see where each rep loses
+          momentum and the first behavior to coach.
         </p>
         <CTA source="close" />
       </div>
