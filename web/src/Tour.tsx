@@ -27,12 +27,12 @@ export function Hero() {
       <div className="wrap hero-grid">
         <div className="intro">
           <h1>
-            Coach your reps <em>to close more deals.</em>
+            Coach reps on the calls <em>that decide your revenue.</em>
           </h1>
           <p className="lede">
-            Bylda listens to sales calls and analyzes how reps handle objections
-            and next steps. It coaches each rep on what to say next and
-            refines your scripts to convert more leads.
+            Bylda finds the objections and next steps your reps miss on real
+            calls, tells each rep what to say next, and shows whether the
+            coaching changed results.
           </p>
           <CTA source="hero" />
         </div>
@@ -281,10 +281,14 @@ export function Evidence() {
     <section className="evidence-band paper">
       <div className="wrap evidence-layout">
         <div>
-          <h2>Use the calls you already record.</h2>
+          <h2>Start with the calls you already record.</h2>
           <p className="lede">
             Connect your recording tools or upload audio. Bylda links coaching
             feedback to the original conversation so you can hear it in context.
+          </p>
+          <p className="lede">
+            Every insight shows its sample size and confidence. Reps never see
+            peer leaderboards.
           </p>
           <a href="/integrations/" className="more">See integrations <ArrowUpRight /></a>
         </div>

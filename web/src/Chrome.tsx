@@ -19,7 +19,7 @@ import { setPauseAnimations, usePauseAnimations, useReducedMotion } from "./lib/
 export function CTA({ source = "site" }: { source?: string }) {
   return (
     <button className="btn btn-ink" onClick={() => openAccess("", source)}>
-      {source === "nav" ? "Get access" : "Get Bylda for my team"}
+      {source === "nav" ? "Get access" : "See what your reps are missing"}
     </button>
   );
 }
