@@ -124,7 +124,12 @@ export const FAQ: ReadonlyArray<{ q: string; a: string }> = [
   { q: 'How sure is Bylda about a pattern?', a: 'Every insight shows its sample size and a confidence level. Bylda says “associated with” unless the data supports cause, and it says so when there are too few closed deals to judge.' },
   { q: 'Will my reps feel watched?', a: 'Reps see their own brief, calls and progress. They never see peer leaderboards. Trust in the tool decides whether it gets used, so the product is built around it.' },
   { q: 'Is the coaching a course?', a: 'No. Coaching is one focus at a time, the evidence for it, the rep’s acknowledgement and the measured result. No courses and no quizzes.' },
-  { q: 'How is Bylda priced?', a: 'Bylda is sold on a contract scoped to your team. There are no public plans or per seat prices. Request access and we will reach out to walk through your team, your call volume and what a rollout looks like.' },
+  { q: 'How is Bylda priced?', a: 'Bylda is sold on a contract scoped to your team. There are no public plans or per seat prices, because the right scope depends on your team size, call volume and which sources you connect. Request access and we will walk through those three things before you commit to anything.' },
+  { q: 'What do we need to have in place to start?', a: 'Recorded sales calls and a CRM. Bylda reads from the recorder, dialer and CRM you already use, or from a manual upload. There is no bot to invite to meetings, nothing for reps to switch on and no migration.' },
+  { q: 'How long until we see something?', a: 'Connection is an afternoon of work, and teams typically see their first audits the next morning, because the input is calls that already happened. Behavior change results take longer, since they compare calls before and after a coaching focus, and Bylda shows how sure it is as the sample grows.' },
+  { q: 'Can we start small?', a: 'Yes. The suggested first step is one week on one team, so you can judge the audits against calls you already know. Ask for that when you request access.' },
+  { q: 'Is our data safe, and can we leave?', a: 'Data is encrypted in transit and at rest, kept in an isolated tenant and never used to train shared or third-party models. You can ask us to export and delete it, and we confirm in writing when deletion is done. The security page has the detail.' },
+  { q: 'What if it does not fit our team?', a: 'Bylda is built for B2B sales teams with recorded calls, and we would rather say plainly that it is not a fit than sell you a contract that will not pay off.' },
 ]
 
 export const FOOTER = [
