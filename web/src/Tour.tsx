@@ -27,14 +27,18 @@ export function Hero() {
       <div className="wrap hero-grid">
         <div className="intro">
           <h1>
-            Coach your reps <em>to close more deals.</em>
+            Find the call moments <em>costing you deals.</em>
           </h1>
           <p className="lede">
-            Bylda listens to sales calls and analyzes how reps handle objections
-            and next steps. It coaches each rep on what to say next and
-            refines your scripts to convert more leads.
+            Bylda scores every recorded sales call on objection handling and
+            next steps, tells each rep what to say instead, and shows whether
+            the coaching changed their next calls.
           </p>
           <CTA source="hero" />
+          <p className="hero-note">
+            Works with the calls you already record. Built for sales teams
+            that coach every week.
+          </p>
         </div>
         <div
           className="imprint"
@@ -204,7 +208,7 @@ export function Coaching() {
   return (
     <section className="coaching paper" id="coaching-example" aria-labelledby="coaching-title">
       <div className="wrap">
-        <h2 id="coaching-title">See if coaching sticks.</h2>
+        <h2 id="coaching-title">Prove coaching changed the call.</h2>
         <div className="coaching-layout">
           <ol className="coaching-steps">
             {coachingSteps.map(({ title, detail }) => (

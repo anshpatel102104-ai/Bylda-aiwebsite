@@ -94,8 +94,8 @@ export function App({
             <SalesScripts />
             <Roles />
             <Evidence />
-            <Reading />
             <FAQ />
+            <Reading />
           </>
         ) : area ? (
           <Product area={area} />

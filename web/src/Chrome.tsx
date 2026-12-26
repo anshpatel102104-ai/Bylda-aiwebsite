@@ -16,10 +16,15 @@ import {
 } from "./catalog";
 import { openAccess } from "./lib/site-store";
 import { setPauseAnimations, usePauseAnimations, useReducedMotion } from "./lib/prefs";
+const ctaLabel: Record<string, string> = {
+  nav: "Get access",
+  hero: "Find what's costing my team deals",
+  close: "Review my team's calls",
+};
 export function CTA({ source = "site" }: { source?: string }) {
   return (
     <button className="btn btn-ink" onClick={() => openAccess("", source)}>
-      {source === "nav" ? "Get access" : "Get Bylda for my team"}
+      {ctaLabel[source] ?? "Get Bylda for my team"}
     </button>
   );
 }
