@@ -500,3 +500,27 @@ input[type="range"]::-moz-range-thumb { background: #fff; border: 1px solid var(
   }
   .cmp td.col-us { padding: 0.6rem 0.75rem; border-radius: 10px; }
 }
+
+/* ---------- design pass: feature lists + mock window headers ---------- */
+/* Feature lists: lead-in and detail were landing in separate grid columns when
+   an <li> held <strong> + text, squeezing the label on phones. Make each item a
+   single block: ink lead-in on its own line, slate detail beneath, dash gutter. */
+.feat-list { gap: 1rem; }
+.feat-list li {
+  display: block;
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--slate);
+}
+.feat-list li::before { position: absolute; left: 0; top: 0.25em; color: var(--silver-600); }
+.feat-list li strong { display: block; color: var(--ink); font-weight: 500; line-height: 1.4; }
+
+/* Mock product windows on phones: let the header wrap so the title stays
+   readable instead of breaking into three lines beside the status chip. */
+@media (max-width: 640px) {
+  .window-bar { flex-wrap: wrap; row-gap: 0.4rem; }
+  .window-title { flex: 1 1 100%; order: 3; line-height: 1.4; }
+  .window-status { margin-left: auto; }
+}
