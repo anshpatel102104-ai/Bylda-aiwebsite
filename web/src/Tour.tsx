@@ -30,11 +30,12 @@ export function Hero() {
             Coach your reps <em>to close more deals.</em>
           </h1>
           <p className="lede">
-            Bylda listens to sales calls and analyzes how reps handle objections
-            and next steps. It coaches each rep on what to say next and
-            refines your scripts to convert more leads.
+            Bylda reviews every recorded sales call, finds where reps lose
+            deals on objections and next steps, and gives each rep the exact
+            response to use on the next call.
           </p>
           <CTA source="hero" />
+          <p className="hero-assurance">Works with the calls you already record. No new tool for reps to learn.</p>
         </div>
         <div
           className="imprint"
@@ -350,9 +351,9 @@ export function Closing() {
   return (
     <section className="close">
       <div className="wrap" data-moment="liquid-type">
-        <h2 className="mo-lt__type">What’s costing your team deals?</h2>
+        <h2 className="mo-lt__type">Find out which deals your team is losing, and why.</h2>
         <p className="lede">
-          Bring a week of calls. We’ll help you pinpoint what’s holding each rep back and what to coach first.
+          Bring a week of recorded calls. You’ll see what’s holding each rep back and the first behavior to coach.
         </p>
         <CTA source="close" />
       </div>

@@ -90,10 +90,10 @@ export function App({
           <>
             <Hero />
             <ShowreelSection />
+            <Evidence />
             <Coaching />
             <SalesScripts />
             <Roles />
-            <Evidence />
             <Reading />
             <FAQ />
           </>
