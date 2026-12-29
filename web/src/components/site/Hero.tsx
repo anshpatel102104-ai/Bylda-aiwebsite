@@ -59,7 +59,7 @@ export function Hero() {
             <span>Sample data</span>
           </div>
           <img
-            src="/studio/share.jpg"
+            src="/studio/share.jpg?v=bylda-3"
             alt="Bylda Studio’s coaching brief shows 25 missed chances to clarify objections, with sample calls to review and a team behavior breakdown."
             width={1440}
             height={960}
