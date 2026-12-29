@@ -1,5 +1,9 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App";
+import { installByldaPickers } from "./ui/bylda-picker";
+import "./ui/bylda-picker.css";
+
+installByldaPickers();
 const root = document.getElementById("root")!;
 const path =
   window.location.pathname.replace(/\/index\.html$|\.html$|\/$/, "") || "/";
