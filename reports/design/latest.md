@@ -1,46 +1,38 @@
-# Design & UI Audit — 2026-10-15
+# Design & UI Audit — 2026-12-30
 
-> Automated daily design/UI audit. Generated 2026-10-15T12:31:04.868Z. Screenshots: `reports/design/screenshots/2026-10-15/`.
+> Automated daily design/UI audit. Generated 2026-12-30T13:12:26.319Z. Screenshots: `reports/design/screenshots/2026-12-30/`.
 
 ## Scores
 
 | Metric | Score | Target |
 | --- | --- | --- |
-| UI Quality | 🟢 99/100 | ≥ 95 |
-| Accessibility | 🟢 99/100 | ≥ 95 |
+| UI Quality | 🟢 97/100 | ≥ 95 |
+| Accessibility | n/a (axe-core not installed) | ≥ 95 |
 | Performance | 🟢 100/100 | ≥ 90 |
 
 ## Visual Regression Report
 
 _No approved baseline found. Copy reports/design/screenshots/<date> to reports/design/baseline to enable visual regression._
 
+> ℹ️ Accessibility scoring requires `@axe-core/playwright`. Install it (declared in package.json) to enable axe-core checks and the Accessibility Score.
+
 ## Detected Issues
 
 ### `/waitlist`
 - desktop: load failed — page.goto: Timeout 30000ms exceeded.
 Call log:
-  - navigating to "http://127.0.0.1:41693/waitlist", waiting until "netwo
+[2m  - navigating to "http://127.0.0.1:46753/waitlist", waiting until "n
 - tablet: load failed — page.goto: Timeout 30000ms exceeded.
 Call log:
-  - navigating to "http://127.0.0.1:41693/waitlist", waiting until "netwo
+[2m  - navigating to "http://127.0.0.1:46753/waitlist", waiting until "n
 - mobile: load failed — page.goto: Timeout 30000ms exceeded.
 Call log:
-  - navigating to "http://127.0.0.1:41693/waitlist", waiting until "netwo
+[2m  - navigating to "http://127.0.0.1:46753/waitlist", waiting until "n
 
 ### `/web`
-- desktop: 1 console error(s)
-- tablet: 1 console error(s)
-- mobile: 1 console error(s)
-- accessibility: 2 violation(s) (0 critical, 0 serious)
-  - `landmark-one-main` (moderate, 1 node(s)) — Document should have one main landmark
-  - `page-has-heading-one` (moderate, 1 node(s)) — Page should contain a level-one heading
-
-### `/web/review/milestone-1/lighthouse-mobile`
-- accessibility: 4 violation(s) (0 critical, 1 serious)
-  - `color-contrast` (serious, 1 node(s)) — Elements must meet minimum color contrast ratio thresholds
-  - `landmark-one-main` (moderate, 1 node(s)) — Document should have one main landmark
-  - `page-has-heading-one` (moderate, 1 node(s)) — Page should contain a level-one heading
-  - `region` (moderate, 38 node(s)) — All page content should be contained by landmarks
+- desktop: 3 console error(s)
+- tablet: 3 console error(s)
+- mobile: 3 console error(s)
 
 ---
 
