@@ -27,14 +27,20 @@ export function Hero() {
       <div className="wrap hero-grid">
         <div className="intro">
           <h1>
-            Coach your reps <em>to close more deals.</em>
+            Stop losing deals on calls you already record.{" "}
+            <em>Coach every rep to close more.</em>
           </h1>
           <p className="lede">
-            Bylda listens to sales calls and analyzes how reps handle objections
-            and next steps. It coaches each rep on what to say next and
-            refines your scripts to convert more leads.
+            Bylda finds where reps lose buyers on objections and next steps,
+            tells each rep what to say instead, and tracks whether it sticks on
+            later calls.
           </p>
           <CTA source="hero" />
+          <ul className="hero-proof" aria-label="How Bylda works with your team">
+            <li>Uses your existing dialer or meeting recordings</li>
+            <li>Every insight links to the original call</li>
+            <li>Results measured call by call, not by opinion</li>
+          </ul>
         </div>
         <div
           className="imprint"
@@ -204,7 +210,7 @@ export function Coaching() {
   return (
     <section className="coaching paper" id="coaching-example" aria-labelledby="coaching-title">
       <div className="wrap">
-        <h2 id="coaching-title">See if coaching sticks.</h2>
+        <h2 id="coaching-title">Prove coaching changed the next call.</h2>
         <div className="coaching-layout">
           <ol className="coaching-steps">
             {coachingSteps.map(({ title, detail }) => (
@@ -281,12 +287,13 @@ export function Evidence() {
     <section className="evidence-band paper">
       <div className="wrap evidence-layout">
         <div>
-          <h2>Use the calls you already record.</h2>
+          <h2>Start with the calls you already record.</h2>
           <p className="lede">
-            Connect your recording tools or upload audio. Bylda links coaching
-            feedback to the original conversation so you can hear it in context.
+            No new tool for reps to learn. Connect your recorder or upload
+            audio, and every coaching point links back to the exact moment in
+            the original call, so managers can hear it before they act on it.
           </p>
-          <a href="/integrations/" className="more">See integrations <ArrowUpRight /></a>
+          <a href="/integrations/" className="more">See supported tools <ArrowUpRight /></a>
         </div>
         <ul className="evidence-sources" aria-label="Sales call sources">
           {sources.map(({ label, icon: Icon }) => (
@@ -350,9 +357,10 @@ export function Closing() {
   return (
     <section className="close">
       <div className="wrap" data-moment="liquid-type">
-        <h2 className="mo-lt__type">What’s costing your team deals?</h2>
+        <h2 className="mo-lt__type">Find out what’s costing your team deals.</h2>
         <p className="lede">
-          Bring a week of calls. We’ll help you pinpoint what’s holding each rep back and what to coach first.
+          Bring a week of calls. You’ll see what’s holding each rep back and
+          what to coach first, using your own conversations.
         </p>
         <CTA source="close" />
       </div>

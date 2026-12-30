@@ -400,6 +400,29 @@ summary,
   margin-top: 22px;
   min-height: 50px;
 }
+.hero-proof {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  margin: 18px 0 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted, inherit);
+}
+.hero-proof li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.hero-proof li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-1px);
+}
 .imprint {
   width: min(100%, 590px);
   justify-self: center;
