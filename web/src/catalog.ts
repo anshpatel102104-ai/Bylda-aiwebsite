@@ -163,8 +163,28 @@ export const questions = [
     "Compare how often a rep used the skill before and after coaching. Review the calls behind each result to decide whether to keep practicing or move on.",
   ],
   [
+    "Is our call data safe, and is it used to train AI models?",
+    "No. Your conversations are never used to train shared or third-party models, and data is encrypted in transit and at rest. Each customer’s data sits in a logically isolated tenant. The Security page lists the full commitments, and we will share the current subprocessor list on request.",
+  ],
+  [
+    "Does Bylda record our calls, and what about consent?",
+    "Bylda does not record calls itself. It analyzes recordings your recorder or dialer already produced, or that you upload, so consent stays with the tool that records them.",
+  ],
+  [
+    "Will my reps feel monitored?",
+    "Reps see their own calls, coaching focus and progress first. Each coaching point is tied to a specific exchange on a call, so feedback is about a behavior the rep can try, not a score.",
+  ],
+  [
+    "What if we decide to leave?",
+    "You can ask us to export and delete your data, and we confirm in writing when deletion is done.",
+  ],
+  [
     "How much does Bylda cost?",
-    "Pricing depends on your team and call volume. Request access to discuss what a rollout would look like.",
+    "Bylda is quoted for your team rather than listed as a public plan. The price depends on team size and call volume,. Requesting access is not a purchase: it starts a conversation about your calls and coaching goals.",
+  ],
+  [
+    "What happens after I request access?",
+    "We reach out to learn about your team, your call source and your CRM, then walk through what a rollout would look like and what it would cost. You decide whether to continue after that conversation.",
   ],
 ];
 export const resources = [
