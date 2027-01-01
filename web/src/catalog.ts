@@ -180,7 +180,7 @@ export const questions = [
   ],
   [
     "How much does Bylda cost?",
-    "Bylda is quoted for your team rather than listed as a public plan. The price depends on team size and call volume,. Requesting access is not a purchase: it starts a conversation about your calls and coaching goals.",
+    "Bylda is quoted for your team rather than listed as a public plan. The price depends on team size and call volume. Requesting access is not a purchase: it starts a conversation about your calls and coaching goals.",
   ],
   [
     "What happens after I request access?",
