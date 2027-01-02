@@ -92,8 +92,8 @@ export function App({
             <ShowreelSection />
             <Coaching />
             <SalesScripts />
-            <Roles />
             <Evidence />
+            <Roles />
             <Reading />
             <FAQ />
           </>
